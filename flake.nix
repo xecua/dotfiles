@@ -36,6 +36,9 @@
       url = "github:lentilus/zeta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    paseo = {
+      url = "github:getpaseo/paseo";
+    };
 
     file-search-skill = {
       url = "github:netresearch/file-search-skill";
