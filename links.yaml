@@ -2,7 +2,7 @@
 #
 # 各エントリのフィールド:
 #   name      : リンクを作成するパス。base からの相対パス
-#   base      : リンクの起点。"config" (XDG_CONFIG_HOME) / "home" (~) / "bin" (~/.local/bin)
+#   base      : リンクの起点。"config" (XDG_CONFIG_HOME) / "home" (~) / "bin" (~/.local/bin) / "data" (XDG_DATA_HOME)
 #   recursive : true の場合、target がディレクトリなら中身1つずつにリンクを張る (既存の非symlinkディレクトリと共存させたい場合)
 #   target    : リンク先。省略時はリポジトリルート直下の `name`。リポジトリルートからの相対パスで指定する
 #               "{hostname}" はホスト名 (uname().nodename) に置換される
@@ -38,12 +38,6 @@ links:
     base: config
 
   - name: git
-    base: config
-
-  - name: jj/config.toml
-    base: config
-
-  - name: jj/conf.d
     base: config
 
   - name: containers/containers.conf.d/00-common.conf
