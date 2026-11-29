@@ -1,0 +1,28 @@
+Leaderメモ
+
+a -> Agentic.nvim
+b
+c
+d -> Dap
+e -> vim-Easy-align
+f -> goda-Fi
+g -> fuGitive, Gitsigns.nvim
+h -> show Hlgroup (ちょっと贅沢かな)
+i -> vim-Indeng-guides
+j -> Jumpcursor
+k
+l -> Lsp
+m -> Markdown, Marks, gutterMarks.nvim
+n
+o -> nvim-treesitter-textObjects
+p -> goda-term (meaningless)
+q
+r -> overseer (task Runner), Relative number
+s
+t -> Todo-comments.nvim, Trouble.nvim (diagnostic)
+u -> Undotree
+v -> Vimgrep
+w -> swap Window
+x -> cCLOSE+lCLOSE
+y
+z

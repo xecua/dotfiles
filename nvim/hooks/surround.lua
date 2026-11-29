@@ -29,7 +29,6 @@ vim.g["operator#surround#blocks"] = {
 local function is_operator_surround_disabled_buffer()
     local filetype = vim.opt_local.ft:get()
     return vim.tbl_contains({
-        "fzf",
         "goda-fi-ff",
         "goda-fi-filer",
         "qf",
@@ -39,7 +38,7 @@ local function is_operator_surround_disabled_buffer()
 end
 
 local augroup = vim.api.nvim_create_augroup("OperatorSurround", { clear = true })
-vim.api.nvim_create_autocmd("BufEnter", {
+vim.api.nvim_create_autocmd("FileType", {
     group = augroup,
     pattern = "*",
     callback = function()
