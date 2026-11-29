@@ -16,6 +16,13 @@ in
     inherit (config.nixpkgs) config;
   };
 
+  # ~/.config/nix/nix.conf (Nix 本体の設定ではなくユーザー設定)。
+  # home.profileDirectory もこれを見て ~/.local/state/nix/profile になる
+  nix = {
+    package = pkgs.nix;
+    settings.use-xdg-base-directories = true;
+  };
+
   nixpkgs.config.allowUnfreePackages = [
     "claude-code"
     "claude-agent-acp"

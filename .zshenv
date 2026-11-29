@@ -4,8 +4,10 @@ if [[ -z "$ZSHENV_LOADED" ]]; then
 
     uname="$(uname)"
 
-    # nix
-    if [[ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
+    # nix (use-xdg-base-directories)
+    if [[ -f "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/etc/profile.d/hm-session-vars.sh" ]]; then
+        . "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/etc/profile.d/hm-session-vars.sh"
+    elif [[ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
         . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
     fi
 
