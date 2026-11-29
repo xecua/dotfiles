@@ -167,19 +167,6 @@ in
         zmx
         hunk
         tuicr
-
-        # これもprograms.mcpでしか使わんし可能ならそっちに書きたい
-        (writeShellScriptBin "kitesurf-mcp" ''
-          set -euo pipefail
-          account_id=$(${lib.getExe' bitwarden-cli "bw"} get username kitesurf)
-          api_token=$(${lib.getExe' bitwarden-cli "bw"} get password kitesurf)
-          ws_headers=$(${lib.getExe jq} -nc --arg token "$api_token" '{Authorization: ("Bearer " + $token)}')
-          exec ${
-            lib.getExe inputs.mcp-servers-nix.packages.${stdenv.hostPlatform.system}.chrome-devtools-mcp
-          } \
-            "--wsEndpoint=wss://api.cloudflare.com/client/v4/accounts/''${account_id}/browser-rendering/devtools/browser?browser=kitesurf&keep_alive=600000" \
-            "--wsHeaders=''${ws_headers}"
-        '')
       ])
       ++ [
         # note: nix flake showでいい感じにoutputが見れる
@@ -208,7 +195,6 @@ in
       # home-manager part
       enable = true;
       servers = {
-        kitesurf.command = "kitesurf-mcp";
         postgres = {
           type = "stdio";
           command = "npx";
