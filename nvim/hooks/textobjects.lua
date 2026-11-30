@@ -31,10 +31,10 @@ for group, maps in pairs(move_maps) do
         require("nvim-treesitter-textobjects.move").goto_next_end(group)
     end, { desc = "goto next " .. group .. " end" })
     vim.keymap.set({ "n", "x", "o" }, maps.prev_start, function()
-        require("nvim-treesitter-textobjects.move").goto_prev_start(group)
+        require("nvim-treesitter-textobjects.move").goto_previous_start(group)
     end, { desc = "goto previous " .. group .. " start" })
     vim.keymap.set({ "n", "x", "o" }, maps.prev_end, function()
-        require("nvim-treesitter-textobjects.move").goto_prev_end(group)
+        require("nvim-treesitter-textobjects.move").goto_previous_end(group)
     end, { desc = "goto previous " .. group .. " end" })
 end
 

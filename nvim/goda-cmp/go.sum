@@ -12,6 +12,8 @@ github.com/Shougo/goda-skk.vim v0.14.1 h1:JSDmd+KZlT3Mcu3MqxWsJnxgKyf56UEy3Rh+qp
 github.com/Shougo/goda-skk.vim v0.14.1/go.mod h1:SC5vLZB8vDEgEDc9SmRmANw5So7SBtb0UQMwidWdvmg=
 github.com/Shougo/goda-skk.vim v0.18.0 h1:zzGbnBAyvKt6a18zUPY8l5sPDp+Q+GW/aH9Z8fQOdfY=
 github.com/Shougo/goda-skk.vim v0.18.0/go.mod h1:NfCfKBpvyIOodiXBiYxHm720mCoLTAVO8Dnwy/rLJO4=
+github.com/Shougo/goda-skk.vim v0.19.0 h1:FGuwYEnRQifNgUCIhiiYImpjfkwc05IIgIGt5QKx18Y=
+github.com/Shougo/goda-skk.vim v0.19.0/go.mod h1:eKHgyL+pLnkPbWoVEAETjxpOXpWxxazDcjpaMb9r2H0=
 github.com/Shougo/goda.vim v0.14.0 h1:BlOlzBRf7nLLT2YhIXE3X/yy8ngUSB9aDqaBYe4tzZw=
 github.com/Shougo/goda.vim v0.14.0/go.mod h1:ohGPksso9XrqpdVRLS3TzoUtz2x3yMT8x+x+MnMpbM8=
 github.com/Shougo/goda.vim v0.15.0 h1:jA7AytAS7eJPDzkIIvevQvJw+AQnaOGFohjzoVF3m7Y=

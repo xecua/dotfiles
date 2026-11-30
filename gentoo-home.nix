@@ -5,7 +5,7 @@
   # nixglPackages,
   config,
   inputs,
-  lib,
+  # lib,
   ...
 }:
 let
@@ -37,11 +37,12 @@ in
   #   installScripts = installScripts;
   # };
 
-  # ~/.config/nix/nix.conf (Nix 本体の設定ではなくユーザー設定)。
-  # home.profileDirectory もこれを見て ~/.local/state/nix/profile になる
   nix = {
     package = pkgs.nix;
     settings.use-xdg-base-directories = true;
+    extraOptions = ''
+      !include ${config.xdg.configHome}/nix/local.nix.conf
+    '';
   };
 
   nixpkgs.config.allowUnfreePackages = [
@@ -51,7 +52,7 @@ in
     "codex-acp"
     "github-copilot-cli"
     "copilot-language-server"
-    "intelephense"
+    # "intelephense"
     "android-cli"
     "antigravity-cli"
   ];

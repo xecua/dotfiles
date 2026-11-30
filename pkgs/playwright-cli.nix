@@ -12,20 +12,20 @@
   makeWrapper,
 }:
 let
-  version = "0.1.19";
-  playwrightVersion = "1.63.0-alpha-2026-08-31";
+  version = "0.1.25";
+  playwrightVersion = "1.66.0-alpha-2026-11-18";
 
   cli = fetchurl {
     url = "https://registry.npmjs.org/@playwright/cli/-/cli-${version}.tgz";
-    hash = "sha512-eGXIsYa5D+dC6wHGf+9uEislhPGip1djK+yiNAD7BVsXN3WzzR1J4ClFAhYhyu7wSEFqhcPrqXAYeBJF1dKJ7A==";
+    hash = "sha512-v1qjq3/ssK2lf9z/+Cu0gHGXm2uDgAQwq5fWPCBM1SxkJqcB0FOyvbbsTrpPn4j4WJey8bLTYT4tEB8o4FbwBw==";
   };
   playwright = fetchurl {
     url = "https://registry.npmjs.org/playwright/-/playwright-${playwrightVersion}.tgz";
-    hash = "sha512-3XAsuznfu8jBVJ4QxdGvBkt0+b8ZFwuwJYyOfiIw5ZjUOrNLNRhKxzLzLuydou3gJ9c6eMwVqgzdiOwhy54Kzw==";
+    hash = "sha512-otQ+PFujQwUSpcLjoZ1zocwpEEF/5WhsBKaOuZeRhJ3ifjyRJJskKeosaw55WYdJzwlmfugK7OMX/tey1ExhWQ==";
   };
   playwrightCore = fetchurl {
     url = "https://registry.npmjs.org/playwright-core/-/playwright-core-${playwrightVersion}.tgz";
-    hash = "sha512-1ek0Lyr12h6jcs/WTcNoVtzZkQp7D/90PsMuBW/Rm6h3AsWAbzpqj0geMv8+8Tzzr9CSUYvg9kznrVZINQMXXw==";
+    hash = "sha512-VQ60tKPjqhf/3tHJGKuQ8Qn6e28Ziorhpmh4DGBZThgQp5geZeyKmuoJF2o/OwQBs5K7LNkhxNbOclBoAicqPg==";
   };
 in
 stdenvNoCC.mkDerivation {

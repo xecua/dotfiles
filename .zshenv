@@ -6,7 +6,7 @@ typeset -gUx path
 _zshenv_prepend_missing() {
     local name=$1
     shift
-    local -a cur add
+    local -a cur add adding
     cur=("${(@P)name}")
     add=("$@")
     adding=(${add:|cur})

@@ -16,18 +16,19 @@ in
     inherit (config.nixpkgs) config;
   };
 
-  # ~/.config/nix/nix.conf (Nix 本体の設定ではなくユーザー設定)。
-  # home.profileDirectory もこれを見て ~/.local/state/nix/profile になる
   nix = {
     package = pkgs.nix;
     settings.use-xdg-base-directories = true;
+    extraOptions = ''
+      !include ${config.xdg.configHome}/nix/local.nix.conf
+    '';
   };
 
   nixpkgs.config.allowUnfreePackages = [
     "claude-code"
     "claude-agent-acp"
     "github-copilot-cli"
-    "intelephense"
+    # "intelephense"
     "android-cli"
   ];
 

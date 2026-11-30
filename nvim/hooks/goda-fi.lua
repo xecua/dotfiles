@@ -3,9 +3,18 @@ local function start(options)
     vim.fn["goda_fi#start"](options)
 end
 
-vim.keymap.set("n", "<Leader>fg", function()
-    start({ name = "rg-live" })
-end, { desc = "goda-fi: live ripgrep" })
+local function start_name(name)
+    return function()
+        start({ name = name })
+    end
+end
+vim.keymap.set("n", "<Leader>fg", start_name("rg-live"), { desc = "goda-fi: rg (live)" })
+vim.keymap.set("n", "<Leader>fd", start_name("fd"), { desc = "goda-fi: fd" })
+vim.keymap.set("n", "<Leader>ffd", start_name("fd-all"), { desc = "goda-fi: fd (all)" })
+vim.keymap.set("n", "<Leader>fb", start_name("buffer"), { desc = "goda-fi: buffer" })
+vim.keymap.set("n", "<Leader>fc", start_name("qflist"), { desc = "goda-fi: quickfix" })
+vim.keymap.set("n", "<Leader>fl", start_name("loclist"), { desc = "goda-fi: loclist" })
+
 vim.keymap.set("n", "<Leader>ffg", function()
     -- バッファがあればそのディレクトリ、なければカレントディレクトリを初期値にする
     local default = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) or vim.uv.cwd()
@@ -22,16 +31,7 @@ vim.keymap.set("n", "<Leader>ffg", function()
             sourceOptions = { rg = { path = input } },
         })
     end)
-end, { desc = "goda-fi: live ripgrep with root" })
-vim.keymap.set("n", "<Leader>fd", function()
-    start({ name = "fd" })
-end, { desc = "goda-fi: fd" })
-vim.keymap.set("n", "<Leader>ffd", function()
-    start({ name = "fd-all" })
-end, { desc = "goda-fi: fd (all files)" })
-vim.keymap.set("n", "<Leader>fb", function()
-    start({ name = "buffer" })
-end, { desc = "goda-fi: buffer" })
+end, { desc = "goda-fi: rg (live, rooted)" })
 vim.keymap.set("n", "<Leader>fr", function()
     vim.ui.input({ prompt = "Pattern: " }, function(input)
         if input == nil or input == "" then
@@ -42,16 +42,10 @@ vim.keymap.set("n", "<Leader>fr", function()
             sourceParams = { rg = { input = input } },
         })
     end)
-end, { desc = "goda-fi: ripgrep with root" })
-vim.keymap.set("n", "<Leader>fc", function()
-    start({ name = "qflist" })
-end, { desc = "goda-fi: quickfix" })
-vim.keymap.set("n", "<Leader>fl", function()
-    start({ name = "loclist" })
-end, { desc = "goda-fi: loclist" })
+end, { desc = "goda-fi: rg (rooted)" })
+
 -- goda-fi/main.go の PatchLocal の名前 (手動で同期する)
 local godafi_names = { "rg-live", "rg", "fd", "fd-all", "buffer", "filer", "goda-pm", "qflist", "loclist" }
-
 vim.api.nvim_create_user_command("GodaFi", function(opts)
     start({ name = opts.args })
 end, {
@@ -63,7 +57,7 @@ end, {
     end,
 })
 
--- filerでpathまでツリーを展開してカーソルを合わせる。
+-- filerでpathまでツリーを展開してカーソルを合わせる
 local function reveal_in_filer(path, root)
     local dirs = {}
     for dir in vim.fs.parents(path) do
@@ -152,41 +146,41 @@ vim.g.llopen_autocmd_id = vim.api.nvim_create_autocmd("QuickFixCmdPost", {
 
 -- lua_goda-fi-ff {{{
 vim.opt_local.cursorline = true
-local opts = { buffer = true, silent = true }
+local opts_ff = { buffer = true, silent = true }
 
-local function do_action(action, params)
+local function do_action_ff(action, params)
     return function()
         vim.fn["goda_fi#ui#do_action"](action, params or vim.empty_dict())
     end
 end
 
-vim.keymap.set("n", "<CR>", do_action("itemAction"), opts)
-vim.keymap.set("n", "a", do_action("chooseAction"), opts)
-vim.keymap.set("n", "/", do_action("openFilterWindow"), opts)
-vim.keymap.set("n", ",", do_action("toggleSelectItem"), opts)
-vim.keymap.set("n", "t", do_action("toggleAllItems"), opts)
-vim.keymap.set("n", "f", do_action("itemAction", { name = "quickfix" }), opts)
-vim.keymap.set("n", "p", do_action("togglePreview"), opts)
-vim.keymap.set("n", "h", do_action("collapseItem"), opts)
-vim.keymap.set("n", "l", do_action("expandItem"), opts)
-vim.keymap.set("n", "q", do_action("quit"), opts)
+vim.keymap.set("n", "<CR>", do_action_ff("itemAction"), opts_ff)
+vim.keymap.set("n", "a", do_action_ff("chooseAction"), opts_ff)
+vim.keymap.set("n", "/", do_action_ff("openFilterWindow"), opts_ff)
+vim.keymap.set("n", ",", do_action_ff("toggleSelectItem"), opts_ff)
+vim.keymap.set("n", "t", do_action_ff("toggleAllItems"), opts_ff)
+vim.keymap.set("n", "f", do_action_ff("itemAction", { name = "quickfix" }), opts_ff)
+vim.keymap.set("n", "p", do_action_ff("togglePreview"), opts_ff)
+vim.keymap.set("n", "h", do_action_ff("collapseItem"), opts_ff)
+vim.keymap.set("n", "l", do_action_ff("expandItem"), opts_ff)
+vim.keymap.set("n", "q", do_action_ff("quit"), opts_ff)
 -- }}}
 
 -- lua_goda-fi-filer {{{
 vim.opt_local.number = true
 vim.opt_local.cursorline = true
 
-local opts = { buffer = true, silent = true }
+local opts_filer = { buffer = true, silent = true }
 
-local function do_action(action, params)
+local function do_action_filer(action, params)
     vim.fn["goda_fi#ui#do_action"](action, params or vim.empty_dict())
 end
-local function item_action(name, params)
+local function item_action_filer(name, params)
     return function()
-        do_action("itemAction", { name = name, params = params })
+        do_action_filer("itemAction", { name = name, params = params })
     end
 end
-local function get_item()
+local function get_item_filer()
     return vim.fn["goda_fi#ui#get_item"]()
 end
 
@@ -201,25 +195,25 @@ end
 -- ディレクトリ以外ならcmdで開く
 local function open_file(cmd)
     return function()
-        if not get_item().isTree then
-            do_action("itemAction", { name = "open", params = { command = cmd() } })
+        if not get_item_filer().isTree then
+            do_action_filer("itemAction", { name = "open", params = { command = cmd() } })
         end
     end
 end
 
 vim.keymap.set("n", "h", function()
-    do_action("collapseItem")
-end, opts)
-vim.keymap.set("n", "d", item_action("trash"), opts)
+    do_action_filer("collapseItem")
+end, opts_filer)
+vim.keymap.set("n", "d", item_action_filer("trash"), opts_filer)
 -- LSPのdidChangeとかを発動したい
-vim.keymap.set("n", "N", item_action("newFile"), opts)
-vim.keymap.set("n", "K", item_action("newDirectory"), opts)
-vim.keymap.set("n", "R", item_action("rename"), opts)
-vim.keymap.set("n", "y", item_action("yank"), opts)
-vim.keymap.set("n", "c", item_action("copy"), opts)
-vim.keymap.set("n", "m", item_action("move"), opts)
-vim.keymap.set("n", "p", item_action("paste"), opts)
-vim.keymap.set("n", "u", item_action("undo"), opts)
+vim.keymap.set("n", "N", item_action_filer("newFile"), opts_filer)
+vim.keymap.set("n", "K", item_action_filer("newDirectory"), opts_filer)
+vim.keymap.set("n", "R", item_action_filer("rename"), opts_filer)
+vim.keymap.set("n", "y", item_action_filer("yank"), opts_filer)
+vim.keymap.set("n", "c", item_action_filer("copy"), opts_filer)
+vim.keymap.set("n", "m", item_action_filer("move"), opts_filer)
+vim.keymap.set("n", "p", item_action_filer("paste"), opts_filer)
+vim.keymap.set("n", "u", item_action_filer("undo"), opts_filer)
 
 vim.keymap.set(
     "n",
@@ -227,7 +221,7 @@ vim.keymap.set(
     open_file(function()
         return open_command("wincmd s|drop")
     end),
-    opts
+    opts_filer
 )
 vim.keymap.set(
     "n",
@@ -235,7 +229,7 @@ vim.keymap.set(
     open_file(function()
         return open_command("wincmd v|drop")
     end),
-    opts
+    opts_filer
 )
 vim.keymap.set(
     "n",
@@ -243,7 +237,7 @@ vim.keymap.set(
     open_file(function()
         return "tabedit"
     end),
-    opts
+    opts_filer
 )
 vim.keymap.set(
     "n",
@@ -252,34 +246,34 @@ vim.keymap.set(
         local picked_window_id = require("window-picker").pick_window()
         return vim.api.nvim_win_get_number(picked_window_id) .. "wincmd w|drop"
     end),
-    opts
+    opts_filer
 )
 vim.keymap.set("n", "l", function()
-    if get_item().isTree then
-        do_action("expandItem", { isInTree = true })
+    if get_item_filer().isTree then
+        do_action_filer("expandItem", { isInTree = true })
     else
-        do_action("itemAction", { name = "open", params = { command = open_command("drop") } })
+        do_action_filer("itemAction", { name = "open", params = { command = open_command("drop") } })
     end
-end, opts)
+end, opts_filer)
 vim.keymap.set("n", "<LeftRelease>", function()
-    local item = get_item()
+    local item = get_item_filer()
     if item.isTree and item.__expanded then
-        do_action("collapseItem")
+        do_action_filer("collapseItem")
     elseif item.isTree then
-        do_action("expandItem", { isInTree = true })
+        do_action_filer("expandItem", { isInTree = true })
     else
-        do_action("itemAction", { name = "open", params = { command = open_command("drop") } })
+        do_action_filer("itemAction", { name = "open", params = { command = open_command("drop") } })
     end
-end, opts)
+end, opts_filer)
 
 vim.keymap.set("n", "<CR>", function()
-    if get_item().isTree then
-        do_action("itemAction", { name = "narrow" })
+    if get_item_filer().isTree then
+        do_action_filer("itemAction", { name = "narrow" })
     else
-        do_action("itemAction", { name = "open", params = { command = open_command("drop") } })
+        do_action_filer("itemAction", { name = "open", params = { command = open_command("drop") } })
     end
-end, opts)
-vim.keymap.set("n", "<BS>", item_action("narrow", { path = ".." }), opts)
+end, opts_filer)
+vim.keymap.set("n", "<BS>", item_action_filer("narrow", { path = ".." }), opts_filer)
 
 -- 隠しファイルの表示切り替え
 vim.keymap.set("n", "!", function()
@@ -293,7 +287,7 @@ vim.keymap.set("n", "!", function()
         table.insert(matchers, 1, "matcherhidden")
     end
 
-    do_action("updateOptions", { sourceOptions = { file = { matchers = matchers } } })
-    do_action("redraw")
-end, opts)
+    do_action_filer("updateOptions", { sourceOptions = { file = { matchers = matchers } } })
+    do_action_filer("redraw")
+end, opts_filer)
 -- }}}

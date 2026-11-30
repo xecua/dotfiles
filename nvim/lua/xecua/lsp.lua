@@ -2,7 +2,6 @@
 
 vim.lsp.enable({
     "copilot",
-    "denols",
     -- "intelephense",
     "jsonls",
     "jdtls",

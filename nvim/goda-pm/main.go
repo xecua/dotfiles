@@ -24,7 +24,7 @@ func main() {
 
 		switch c.Name {
 		case "nvim":
-			tomls = append(tomls, "goda.toml", "plugins.toml")
+			tomls = append(tomls, "goda.toml", "firenvim.toml", "plugins.toml")
 		case "firenvim":
 			tomls = append(tomls, "goda.toml", "firenvim.toml")
 		}
