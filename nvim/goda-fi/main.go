@@ -125,8 +125,16 @@ func configure(b *fi.Builder) {
 			Options: new(fi.SourceOptions{DefaultAction: "cd"}),
 		}},
 	})
-	b.PatchLocal("qflist", fi.Options{Sources: fi.Sources("qflist")})
-	b.PatchLocal("loclist", fi.Options{Sources: fi.Sources("loclist")})
+	// 開いても一覧を閉じない。ffのウィンドウで開かないように元のウィンドウへ移動してから開く (変数はhooks/goda-fi.luaのWinLeaveで設定している)
+	for _, name := range []string{"qflist", "loclist"} {
+		b.PatchLocal(name, fi.Options{
+			Sources:       fi.Sources(name),
+			ActionOptions: map[string]fi.ActionOptions{"open": {Quit: new(false)}},
+			ActionParams: map[string]fi.Params{
+				"open": {"command": "call win_gotoid(t:goda_fi_filer_target_win)|drop"},
+			},
+		})
+	}
 
 	b.PatchLocal("filer", fi.Options{
 		UI:      "filer",
