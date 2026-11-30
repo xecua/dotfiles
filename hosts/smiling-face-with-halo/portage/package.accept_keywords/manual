@@ -22,6 +22,7 @@ dev-libs/libfmt
 dev-libs/libutf8proc
 dev-util/cargo-license
 dev-util/difftastic
+dev-util/opencode-bin
 dev-util/sccache
 dev-util/vscode-langservers-extracted
 dev-vcs/gibo
@@ -62,3 +63,4 @@ sys-fs/dua-cli
 www-client/vivaldi
 x11-terms/ghostty
 x11-terms/ghostty-terminfo
+mail-client/proton-mail-bin

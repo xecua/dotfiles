@@ -62,6 +62,7 @@ dev-scheme/chez
 dev-util/cargo-license
 dev-util/difftastic
 dev-util/github-cli
+dev-util/opencode-bin
 dev-util/pkgdev
 dev-util/ruff
 dev-util/sccache
@@ -72,7 +73,6 @@ dev-vcs/git
 dev-vcs/git-extras
 dev-vcs/git-filter-repo
 dev-vcs/git-lfs
-dev-vcs/jj
 dev-vcs/lazygit
 dev-zig/zls
 games-puzzle/pipewalker
@@ -102,6 +102,7 @@ gui-libs/xdg-desktop-portal-wlr
 gui-wm/niri
 kde-apps/kwalletmanager
 kde-misc/kdeconnect
+mail-client/proton-mail-bin
 media-fonts/corefonts
 media-fonts/fontawesome
 media-fonts/harano-aji-fonts
