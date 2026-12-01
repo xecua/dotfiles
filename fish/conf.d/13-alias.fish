@@ -72,6 +72,16 @@ if status is-interactive
         alias lq=lazysql
     end
 
+    if type -q claude
+        # azik
+        alias ちょんあうで=claude
+    end
+
+    if type -q codex
+        # azik
+        alias ちょで=codex
+    end
+
     # Workaround for https://github.com/flutter/flutter/issues/59430
     if type -q flutter
         alias flutter='XDG_CONFIG_HOME=$XDG_CONFIG_HOME/flutter command flutter'
@@ -87,8 +97,4 @@ if status is-interactive
 
     alias cbcopy=fish_clipboard_copy
     alias cbpaste=fish_clipboard_paste
-
-    if test -d /Applications/Neovide.app; or test -d $HOME/Applications/Neovide.app
-        alias neovide='open -a Neovide --args --chdir (pwd)'
-    end
 end

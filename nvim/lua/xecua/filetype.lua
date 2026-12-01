@@ -102,6 +102,7 @@ M.indent_config = {
     tsv = -1,
     snippets = -1,
     gitconfig = -1,
+    ["goda-fi-filer"] = 1,
 }
 
 M.configure_indent = function(size)
