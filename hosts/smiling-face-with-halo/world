@@ -99,6 +99,7 @@ gui-apps/xremap
 gui-libs/gtk
 gui-libs/gtk4-layer-shell
 gui-libs/xdg-desktop-portal-wlr
+gui-terms/ghostty
 gui-wm/niri
 kde-apps/kwalletmanager
 kde-misc/kdeconnect
@@ -160,7 +161,6 @@ sys-boot/refind
 sys-devel/mold
 sys-devel/wild
 sys-fs/btrfs-progs
-sys-fs/dua-cli
 sys-fs/fuse:0
 sys-kernel/dkms
 sys-kernel/dracut
@@ -172,5 +172,4 @@ www-client/vivaldi
 x11-drivers/nvidia-drivers
 x11-misc/dunst
 x11-misc/xdg-user-dirs
-x11-terms/ghostty
 x11-themes/adwaita-qt

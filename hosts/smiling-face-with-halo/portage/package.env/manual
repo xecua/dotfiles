@@ -3,8 +3,10 @@ app-i18n/libskk gcc
 sys-devel/gcc gcc
 dev-debug/rr gcc
 net-analyzer/nmap gcc
-x11-terms/ghostty-terminfo gcc
-x11-terms/ghostty gcc
+# move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
+gui-terms/ghostty-terminfo gcc
+# move x11-terms/ghostty gui-terms/ghostty
+gui-terms/ghostty gcc
 gui-apps/waylock gcc
 dev-util/radare2 gcc
 

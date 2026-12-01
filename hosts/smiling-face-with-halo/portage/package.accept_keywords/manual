@@ -61,6 +61,8 @@ sys-apps/hexyl
 sys-devel/wild
 sys-fs/dua-cli
 www-client/vivaldi
-x11-terms/ghostty
-x11-terms/ghostty-terminfo
+# move x11-terms/ghostty gui-terms/ghostty
+gui-terms/ghostty
+# move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
+gui-terms/ghostty-terminfo
 mail-client/proton-mail-bin
