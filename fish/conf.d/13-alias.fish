@@ -65,11 +65,23 @@ if status is-interactive
 
     if type -q lazydocker
         alias ldo=lazydocker
-        alias lpo="DOCKER_HOST=$PODMAN_HOST lazydocker"
     end
 
-    if type -q lazysql
-        alias lq=lazysql
+    if type -q podman
+        set -l lazydocker_alias lpo
+        set -l act_alias podact
+        if not type -q docker
+            alias docker=podman
+            set lazydocker_alias lazydocker
+            set act_alias act
+        end
+
+        if type -q lazydocker
+            alias $lazydocker_alias="DOCKER_HOST=$PODMAN_HOST command lazydocker"
+        end
+        if type -q act
+            alias $act_alias="command act --container-daemon-socket=$PODMAN_HOST"
+        end
     end
 
     if type -q claude
