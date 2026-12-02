@@ -74,6 +74,14 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="one.alynx.showmethekey" title="Floating Window - Show Me The Key"
+    open-floating true
+    open-focused false
+    default-floating-position x=10 y=20 relative-to="bottom-left"
+    // stickyにしたいな……
+}
+
 recent-windows {
     // disable all keybinds
     binds {}
