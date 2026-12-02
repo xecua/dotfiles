@@ -241,4 +241,15 @@ func configureLsp(b *cmp.Builder) {
 		Sources:       slices.Concat([]string{"ty"}, sources),
 		SourceOptions: makeLspSourceOptions("ty"),
 	})
+
+	b.AddSource(lsp.New(lsp.Params{
+		Name:        "yamlls",
+		Command:     []string{"yaml-language-server", "--stdio"},
+		Filetypes:   []string{"yaml"},
+		RootMarkers: []string{".git"},
+	}))
+	b.PatchFiletype("python", cmp.Config{
+		Sources:       slices.Concat([]string{"yamlls"}, sources),
+		SourceOptions: makeLspSourceOptions("yamlls"),
+	})
 }
