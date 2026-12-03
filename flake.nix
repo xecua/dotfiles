@@ -32,12 +32,13 @@
       # Rustがlatestじゃないといけないのでnixpkgsを追従させない
       url = "github:elio-fm/elio/main";
     };
+    goda-mp = {
+      url = "github:airRnot1106/goda-mp.vim";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     zeta = {
       url = "github:lentilus/zeta";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    paseo = {
-      url = "github:getpaseo/paseo";
     };
 
     file-search-skill = {

@@ -3,11 +3,11 @@
     "awesome-copilot": {
       "flake": false,
       "locked": {
-        "lastModified": 1796084677,
-        "narHash": "sha256-Lwr8E2m5SB5fVZLWVFES2W68AD5fXEG3GffuaUIrQjg=",
+        "lastModified": 1796186801,
+        "narHash": "sha256-M3nw00dMQi+KFzb9GaDO8mPK3jty8yv5C8EssjNSAfc=",
         "owner": "github",
         "repo": "awesome-copilot",
-        "rev": "c6c7ee0fccacd621aa968a4aa2a486caafe6e794",
+        "rev": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
         "type": "github"
       },
       "original": {
@@ -21,11 +21,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795712109,
-        "narHash": "sha256-AltlByTzNAcccRfktFpU9qLvD1M4Wyfk0fp/rtwQEBI=",
+        "lastModified": 1796158429,
+        "narHash": "sha256-t68or3MTD4UslnVUM2ty+MgK4TcbEf8vWGR8YOa1IX4=",
         "owner": "elio-fm",
         "repo": "elio",
-        "rev": "c2b9c4a5e9ca89a921ceb277243104ae71e2b14f",
+        "rev": "ec80cb6fdef4ff1dd9bb038c95bb3a0a747e5ba2",
         "type": "github"
       },
       "original": {
@@ -38,11 +38,11 @@
     "file-search-skill": {
       "flake": false,
       "locked": {
-        "lastModified": 1796031352,
-        "narHash": "sha256-mj3SikRcwFSG88FtoF9OfRiJAu9LD5NJ+dyCXxCTGTk=",
+        "lastModified": 1796136084,
+        "narHash": "sha256-40HLpCaeeM2tg9Jzs0tU7r6K1nc/ComL8MBht9QwBi0=",
         "owner": "netresearch",
         "repo": "file-search-skill",
-        "rev": "98652d008d1a5aed66c26dafc01e78b1be84a6cb",
+        "rev": "b820792bae48816e17dcbac7d644d112172a3cc1",
         "type": "github"
       },
       "original": {
@@ -56,11 +56,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -126,16 +126,58 @@
     "gh": {
       "flake": false,
       "locked": {
-        "lastModified": 1796124920,
-        "narHash": "sha256-n2bhV7V7+k9amVhm3YIBodWJXdQp5PEYi0nnm5EIHZo=",
+        "lastModified": 1796153810,
+        "narHash": "sha256-CHpRQOEyHZrKd6j1+aXA8AwCM5bJ54uy5JeWwcwBT44=",
         "owner": "cli",
         "repo": "cli",
-        "rev": "dd2e046b0fdc8dd49d571e410d22d2a6c32cc3f4",
+        "rev": "88e8d7abc3e5b1429f05d6902e7da61b91f23f1b",
         "type": "github"
       },
       "original": {
         "owner": "cli",
         "repo": "cli",
+        "type": "github"
+      }
+    },
+    "goda-mp": {
+      "inputs": {
+        "goda-nix": "goda-nix",
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795769489,
+        "narHash": "sha256-nYBPtdnnd6UbTDKDXVuSngX8hWA6qWrBBe+PccVmwRo=",
+        "owner": "airRnot1106",
+        "repo": "goda-mp.vim",
+        "rev": "d06c9174942663346120780fc526a10ce523b6d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "airRnot1106",
+        "repo": "goda-mp.vim",
+        "type": "github"
+      }
+    },
+    "goda-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "goda-mp",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795239927,
+        "narHash": "sha256-Ijhf1wye133IpbaMwGuwg9V+tprCpZpRhr+bPyCwPMU=",
+        "owner": "airRnot1106",
+        "repo": "goda.nix",
+        "rev": "18e0bed025fbe3202db6a756b775b039b342c733",
+        "type": "github"
+      },
+      "original": {
+        "owner": "airRnot1106",
+        "repo": "goda.nix",
         "type": "github"
       }
     },
@@ -167,11 +209,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796062022,
-        "narHash": "sha256-/YcZRpwASkDmi9GkWwRL1OSCqIQg4NZrQkPa/AVmz1k=",
+        "lastModified": 1796205744,
+        "narHash": "sha256-4esiyV/FLWkcHlPAs4awYryk7QhiNDjZgO92xNBR9Vw=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "31c1844ead1ad033df479dbf3db037728b2c4248",
+        "rev": "015e407c6f12e66e484e6cac7ba04c518e03bf22",
         "type": "github"
       },
       "original": {
@@ -236,11 +278,11 @@
     },
     "nixpkgs-darwin": {
       "locked": {
-        "lastModified": 1796091610,
-        "narHash": "sha256-a2MvVRTbORVDMowDWuXFjc6zifw9mlND/xMbisE2py8=",
+        "lastModified": 1796171705,
+        "narHash": "sha256-I9pn9wdXH4dhwQGMhbLLtUeVp1t4Rh1Y9s1PMA6SPaY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "fbbab26b90a0ffb561a0bbdf780a20761d729bbf",
+        "rev": "38ecf12a383071a988ae94e929e06447d74a34e4",
         "type": "github"
       },
       "original": {
@@ -252,11 +294,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1793504054,
-        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
         "type": "github"
       },
       "original": {
@@ -267,11 +309,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796020869,
-        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -283,51 +325,17 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795963614,
-        "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
         "ref": "nixos-26.05",
         "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1772963539,
-        "narHash": "sha256-9jVDGZnvCckTGdYT53d/EfznygLskyLQXYwJLKMPsZs=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "9dcb002ca1690658be4a04645215baea8b95f31d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "paseo": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1796131541,
-        "narHash": "sha256-68z0FBlYG/KubtgXD0+dFOJHw71yXDAainEmp97bnIU=",
-        "owner": "getpaseo",
-        "repo": "paseo",
-        "rev": "e06218e9f4fb10add00dd79ee0d6b73427787a84",
-        "type": "github"
-      },
-      "original": {
-        "owner": "getpaseo",
-        "repo": "paseo",
         "type": "github"
       }
     },
@@ -360,6 +368,7 @@
         "file-search-skill": "file-search-skill",
         "flake-parts": "flake-parts",
         "gh": "gh",
+        "goda-mp": "goda-mp",
         "home-manager": "home-manager",
         "mcp-servers-nix": "mcp-servers-nix",
         "modern-web-guidance": "modern-web-guidance",
@@ -367,7 +376,6 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "paseo": "paseo",
         "quien": "quien",
         "yomiyasu": "yomiyasu",
         "zeta": "zeta"

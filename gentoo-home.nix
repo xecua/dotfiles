@@ -181,6 +181,7 @@ in
         inputs.quien.packages.${pkgs.stdenv.hostPlatform.system}.quien
         inputs.elio.packages.${pkgs.stdenv.hostPlatform.system}.elio
         inputs.zeta.packages.${pkgs.stdenv.hostPlatform.system}.zeta
+        inputs.goda-mp.packages.${pkgs.stdenv.hostPlatform.system}.goda-mp
       ];
   };
 

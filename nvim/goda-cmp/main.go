@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"slices"
 
 	"github.com/Shougo/goda-cmp-ext/ext/filter/converterremoveoverlap"
 	"github.com/Shougo/goda-cmp-ext/ext/filter/matcherhead"
@@ -13,12 +12,12 @@ import (
 	"github.com/Shougo/goda-cmp-ext/ext/source/file"
 	"github.com/Shougo/goda-cmp-ext/ext/source/input"
 	"github.com/Shougo/goda-cmp-ext/ext/source/line"
-	"github.com/Shougo/goda-cmp-ext/ext/source/lsp"
 	"github.com/Shougo/goda-cmp-ext/ext/source/shellnative"
 	"github.com/Shougo/goda-cmp-ext/ext/ui/none"
 	"github.com/Shougo/goda-cmp-ui-pum.vim/ext/ui/pum"
 	"github.com/Shougo/goda-cmp.vim/cmp"
 	"github.com/Shougo/goda.vim/sdk"
+	"github.com/airRnot1106/goda-cmp-ext-nvimlsp.vim/ext/source/nvimlsp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
 	"github.com/Shougo/goda-skk.vim/cmp/source/skkokuri"
@@ -41,6 +40,10 @@ func main() {
 	b.AddSource(cmdline.New())
 	b.AddSource(input.New())
 	b.AddSource(shellnative.New(shellnative.Params{Shell: "zsh"}))
+	b.AddSource(nvimlsp.New(nvimlsp.Params{
+		EnableResolveItem:        true,
+		EnableAdditionalTextEdit: true,
+	}))
 
 	b.AddFilter(matcherhead.New(matcherhead.Params{}))
 	b.AddFilter(matcherfuzzy.New())
@@ -62,7 +65,7 @@ func main() {
 }
 
 var (
-	sources = []string{"snippet", "file", "around"}
+	sources = []string{"snippet", "nvimlsp", "file", "around"}
 )
 
 func configure(b *cmp.Builder) {
@@ -125,6 +128,13 @@ func configure(b *cmp.Builder) {
 				Matchers:   []string{"matcherhead"},
 				IsVolatile: new(true),
 			},
+			"nvimlsp": {
+				Mark:       "LSP",
+				Matchers:   []string{},
+				Sorters:    []string{},
+				Converters: []string{},
+				IsVolatile: new(true),
+			},
 		},
 		// PostFilters: []string{},
 		AutoCompleteDelay: new(150),
@@ -143,113 +153,5 @@ func configure(b *cmp.Builder) {
 			"-": {"around", "line"},
 			"=": {"input"},
 		},
-	})
-
-	configureLsp(b)
-}
-
-func makeLspSourceOptions(name string) map[string]cmp.SourceOption {
-	return map[string]cmp.SourceOption{
-		name: {
-			Mark:                   "LSP",
-			IsVolatile:             new(true),
-			Dup:                    "force",
-			ForceCompletionPattern: `\.\w*|:\w*|->\w*`,
-			HideTimeout:            new(2000),
-		},
-	}
-}
-
-// LSP: 起動オプションとfiletypeへの紐付け。たぶん別ファイルの方がいい
-func configureLsp(b *cmp.Builder) {
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "gopls",
-		Command:     []string{"gopls"},
-		Filetypes:   []string{"go"},
-		RootMarkers: []string{".git", "go.mod"},
-	}))
-	b.PatchFiletype("go", cmp.Config{
-		Sources:       slices.Concat([]string{"gopls"}, sources),
-		SourceOptions: makeLspSourceOptions("gopls"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "intelephense",
-		Command:     []string{"intelephense", "--stdio"},
-		Filetypes:   []string{"php"},
-		RootMarkers: []string{".git", "composer.json"},
-	}))
-	b.PatchFiletype("php", cmp.Config{
-		Sources:       slices.Concat([]string{"intelephense"}, sources),
-		SourceOptions: makeLspSourceOptions("intelephense"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "nil_ls",
-		Command:     []string{"nil", "--stdio"},
-		Filetypes:   []string{"nix"},
-		RootMarkers: []string{".git", "flake.nix"},
-	}))
-	b.PatchFiletype("nix", cmp.Config{
-		Sources:       slices.Concat([]string{"nil_ls"}, sources),
-		SourceOptions: makeLspSourceOptions("nil_ls"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "markdown_oxide",
-		Command:     []string{"markdown-oxide"},
-		Filetypes:   []string{"markdown"},
-		RootMarkers: []string{".git", ".obsidian"},
-	}))
-	b.PatchFiletype("markdown", cmp.Config{
-		Sources:       slices.Concat([]string{"markdown_oxide"}, sources),
-		SourceOptions: makeLspSourceOptions("markdown_oxide"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "rust_analyzer",
-		Command:     []string{"rust-analyzer"},
-		Filetypes:   []string{"rust"},
-		RootMarkers: []string{".git", "Cargo.toml"},
-	}))
-	b.PatchFiletype("rust", cmp.Config{
-		Sources:       slices.Concat([]string{"rust_analyzer"}, sources),
-		SourceOptions: makeLspSourceOptions("rust_analyzer"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "typescript",
-		Command:     []string{"tsc", "--lsp", "--stdio"},
-		Filetypes:   []string{"javascript", "javascriptreact", "typescript", "typescriptreact"},
-		RootMarkers: []string{".git", "package.json", "tsconfig.json"},
-	}))
-	b.PatchFiletypes(
-		[]string{"javascript", "javascriptreact", "typescript", "typescriptreact"},
-		cmp.Config{
-			Sources:       slices.Concat([]string{"typescript"}, sources),
-			SourceOptions: makeLspSourceOptions("typescript"),
-		},
-	)
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "ty",
-		Command:     []string{"ty", "server"},
-		Filetypes:   []string{"python"},
-		RootMarkers: []string{".git", "pyproject.toml"},
-	}))
-	b.PatchFiletype("python", cmp.Config{
-		Sources:       slices.Concat([]string{"ty"}, sources),
-		SourceOptions: makeLspSourceOptions("ty"),
-	})
-
-	b.AddSource(lsp.New(lsp.Params{
-		Name:        "yamlls",
-		Command:     []string{"yaml-language-server", "--stdio"},
-		Filetypes:   []string{"yaml"},
-		RootMarkers: []string{".git"},
-	}))
-	b.PatchFiletype("python", cmp.Config{
-		Sources:       slices.Concat([]string{"yamlls"}, sources),
-		SourceOptions: makeLspSourceOptions("yamlls"),
 	})
 }

@@ -114,6 +114,7 @@ in
       ])
       ++ [
         inputs.zeta.packages.${pkgs.stdenv.hostPlatform.system}.zeta
+        inputs.goda-mp.packages.${pkgs.stdenv.hostPlatform.system}.goda-mp
       ];
   };
 

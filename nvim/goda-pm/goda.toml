@@ -86,8 +86,11 @@ on_source = 'goda-term.vim'
 [[plugins]]
 repo = 'airRnot1106/goda-mp.vim'
 depends = 'goda.vim'
-on_if = 'exepath("nix")'
-extAttrs = { installerBuild = 'nix build' }
+on_if = 'executable("goda-mp")'
+lua_add = """
+-- nix gcで消えてしまうのでhome-managerで直接……
+vim.g['goda_mp#binary'] = vim.fn.exepath('goda-mp')
+"""
 # lua_source = """
 # if vim.fn.exepath('ghostty') and vim.fn.exepath('terminal-browser') then
 #   vim.g["goda_mp#open_browser_fn"] = function(url)
