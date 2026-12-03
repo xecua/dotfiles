@@ -62,7 +62,6 @@ dev-scheme/chez
 dev-util/cargo-license
 dev-util/difftastic
 dev-util/github-cli
-dev-util/opencode-bin
 dev-util/pkgdev
 dev-util/ruff
 dev-util/sccache
@@ -84,7 +83,9 @@ gnome-base/gvfs
 gui-apps/awww
 gui-apps/grim
 gui-apps/kanshi
+gui-apps/niri-float-sticky
 gui-apps/qt6ct
+gui-apps/showmethekey
 gui-apps/slurp
 gui-apps/swayidle
 gui-apps/swaylock-effects

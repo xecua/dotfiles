@@ -1,3 +1,5 @@
+# move x11-terms/ghostty gui-terms/ghostty
+# move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
 =media-sound/mpd-0.24.18 # cannot build stable
 app-admin/bitwarden-desktop-bin
 app-admin/doasedit
@@ -35,6 +37,8 @@ dev-zig/zls
 games-puzzle/pipewalker
 gui-apps/awww
 gui-apps/kanshi
+gui-apps/niri-float-sticky
+gui-apps/showmethekey
 gui-apps/swaylock-effects
 gui-apps/walker
 gui-apps/waybar **
@@ -43,8 +47,11 @@ gui-apps/waylock
 gui-apps/wf-recorder
 gui-apps/xremap
 gui-libs/gtk4-layer-shell
+gui-terms/ghostty
+gui-terms/ghostty-terminfo
 gui-wm/niri
 kde-misc/kdeconnect
+mail-client/proton-mail-bin
 media-fonts/harano-aji-fonts
 media-fonts/noto
 media-fonts/udev-gothic
@@ -61,8 +68,3 @@ sys-apps/hexyl
 sys-devel/wild
 sys-fs/dua-cli
 www-client/vivaldi
-# move x11-terms/ghostty gui-terms/ghostty
-gui-terms/ghostty
-# move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
-gui-terms/ghostty-terminfo
-mail-client/proton-mail-bin
