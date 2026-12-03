@@ -56,6 +56,7 @@ spawn-sh-at-startup "systemctl --user start wayland-session.target"
 spawn-sh-at-startup "walker --gapplication-service"
 spawn-sh-at-startup "systemd-cat -t polkit-agent /usr/libexec/polkit-kde-authentication-agent-1"
 spawn-sh-at-startup "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'"
+spawn-sh-at-startup "niri-float-sticky"
 
 hotkey-overlay {
     skip-at-startup
@@ -215,6 +216,7 @@ binds {
 
     Mod+T       { toggle-window-floating; }
     Mod+Shift+T { switch-focus-between-floating-and-tiling; }
+    Mod+Ctrl+T { spawn "niri-float-sticky" "-ipc" "toggle_sticky"; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
