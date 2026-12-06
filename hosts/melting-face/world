@@ -20,6 +20,7 @@ app-i18n/fcitx-skk
 app-i18n/skktools
 app-laptop/laptop-mode-tools
 app-misc/brightnessctl
+app-misc/claude-desktop
 app-misc/dasel
 app-misc/ghq
 app-misc/jaq
@@ -94,6 +95,7 @@ gui-apps/xremap
 gui-apps/xwayland-satellite
 gui-libs/greetd
 gui-libs/wlroots
+gui-terms/ghostty
 gui-wm/niri
 kde-frameworks/kiconthemes
 kde-frameworks/kirigami
@@ -122,7 +124,6 @@ media-sound/pavucontrol-qt
 media-sound/playerctl
 media-sound/spotify
 media-video/v4l2loopback
-net-analyzer/netwatch
 net-analyzer/ngrep
 net-analyzer/nmap
 net-analyzer/traceroute
@@ -163,7 +164,6 @@ sys-boot/refind
 sys-devel/mold
 sys-devel/wild
 sys-fs/btrfs-progs
-sys-fs/dua-cli
 sys-fs/exfatprogs
 sys-fs/fuse-exfat
 sys-fs/ncdu
@@ -180,5 +180,4 @@ www-client/vivaldi
 x11-misc/clipse
 x11-misc/dunst
 x11-misc/xdg-user-dirs
-x11-terms/ghostty
 x11-themes/adwaita-qt

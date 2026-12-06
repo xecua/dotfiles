@@ -6,5 +6,5 @@ media-fonts/corefonts MSttfEULA
 app-office/obsidian Obsidian-EULA
 net-im/discord all-rights-reserved
 app-editors/antigravity Google-TOS
-# required by spotify (argument)
->=media-sound/spotify-1.2.77 Spotify
+media-sound/spotify Spotify
+app-misc/claude-desktop Anthropic

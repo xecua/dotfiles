@@ -10,6 +10,7 @@ app-i18n/fcitx
 app-i18n/fcitx-configtool
 app-i18n/fcitx-skk
 app-misc/brightnessctl
+app-misc/claude-desktop
 app-misc/dasel
 app-misc/elephant
 app-misc/ghq
@@ -69,7 +70,6 @@ sci-ml/llama-cpp::gentoo-zh
 sys-apps/bat-extras
 sys-apps/hexyl
 sys-apps/rootlesskit
-sys-fs/dua-cli
 sys-fs/ncdu
 www-client/vivaldi-snapshot
 x11-misc/clipse
