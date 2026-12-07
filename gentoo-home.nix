@@ -165,6 +165,7 @@ in
         bitwarden-cli
         # android-cli は agents.toolSkills (agents.nix) が入れる
         kache
+        netwatch
 
         # v0.* (assuming frequently updated)
         ty

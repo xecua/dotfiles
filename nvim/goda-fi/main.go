@@ -66,13 +66,13 @@ func configure(b *fi.Builder) {
 		UI: "ff",
 		UIParams: map[string]fi.Params{
 			"ff": {
-				"previewSplit":          "vertical",
 				"overwriteStatusline":   false,
 				"previewFloating":       true,
 				"previewFloatingBorder": "single",
 				"previewRow":            -1,
 				"previewWidth":          "&columns",
 				"floatingBlend":         30,
+				"startAutoAction":       true,
 				"autoAction": map[string]any{
 					"name": "preview",
 					"sync": false,

@@ -23,6 +23,7 @@
 	mt = mergetool
 	mas = !git show-ref --quiet refs/heads/master && git switch master || git switch main
 	s = status
+	ca = commit -a
 	c = commit -am
 	amend = commit -a --amend
 	co = checkout

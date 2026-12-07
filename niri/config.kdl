@@ -33,6 +33,7 @@ layout {
         proportion 0.33
         proportion 0.50
         proportion 0.66
+        proportion 1.00
     }
 
     default-column-width { proportion 0.5; }
