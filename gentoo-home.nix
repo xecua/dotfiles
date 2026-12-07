@@ -111,7 +111,6 @@ in
         nixfmt
 
         # intelephense
-        tinymist
         serve
         unar
         sqls
@@ -135,7 +134,6 @@ in
         # xwayland-satellite # これもnixGLいりそう
         usage
         jnv
-        tdf
         # (config.lib.nixGL.wrap neovide) # 動かねえ……
         typescript-go
 
@@ -167,12 +165,8 @@ in
         kache
         netwatch
 
-        # v0.* (assuming frequently updated)
-        ty
         tombi
         rumdl
-        mcat
-        eza
         zmx
         hunk
         tuicr
