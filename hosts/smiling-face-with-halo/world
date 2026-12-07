@@ -42,6 +42,7 @@ app-shells/zsh
 app-text/markdown-oxide
 app-text/qpdf
 app-text/texlab
+app-text/tinymist
 app-text/typst
 dev-build/just
 dev-debug/rr
@@ -62,10 +63,13 @@ dev-scheme/chez
 dev-util/cargo-license
 dev-util/difftastic
 dev-util/github-cli
+dev-util/hunk-bin
 dev-util/pkgdev
 dev-util/ruff
 dev-util/sccache
+dev-util/tombi
 dev-util/tree-sitter-cli
+dev-util/ty
 dev-util/vscode-langservers-extracted
 dev-vcs/gibo
 dev-vcs/git
@@ -130,7 +134,6 @@ media-sound/spotify
 media-video/obs-studio
 media-video/pipewire
 media-video/v4l2loopback
-net-analyzer/netwatch
 net-analyzer/nmap
 net-analyzer/traceroute
 net-analyzer/trippy

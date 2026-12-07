@@ -1,5 +1,0 @@
-# required by media-libs/mesa-25.3.3::gentoo[vulkan]
-# required by net-im/discord
-media-libs/libdisplay-info abi_x86_32
-# required by kde-frameworks/kdeconnect
-kde-frameworks/kdnssd minimal

@@ -2,7 +2,6 @@ x11-drivers/nvidia-drivers NVIDIA-2025
 net-im/discord all-rights-reserved
 app-office/obsidian Obsidian-EULA
 www-client/vivaldi Vivaldi
-www-client/vivaldi-snapshot Vivaldi
 sys-kernel/linux-firmware linux-fw-redistributable
 media-fonts/corefonts MSttfEULA
 media-sound/spotify Spotify
