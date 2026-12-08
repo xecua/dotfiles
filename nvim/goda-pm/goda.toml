@@ -56,7 +56,6 @@ merged = false
 repo = 'ymrl/SKK-JISYO.emoji-ja'
 merged = false
 
-
 [[plugins]]
 repo = 'Shougo/goda-fi.vim'
 hooks_file = '$STD_CONFIG/hooks/goda-fi.lua'
@@ -92,9 +91,16 @@ lua_add = """
 vim.g['goda_mp#binary'] = vim.fn.exepath('goda-mp')
 """
 # lua_source = """
-# if vim.fn.exepath('ghostty') and vim.fn.exepath('terminal-browser') then
-#   vim.g["goda_mp#open_browser_fn"] = function(url)
-#       vim.system({ "ghostty", "-e", "terminal-browser", url })
+# if vim.fn.exepath('terminal-browser') then
+#   if vim.fn.exepath('ghostty') then
+#     vim.g["goda_mp#open_browser_fn"] = function(url)
+#         vim.system({ "ghostty", "-e", "terminal-browser", url })
+#         vim.system({ "open", "-n", "-a", "Ghostty.app", "--args", "-e", "terminal-browser", url })
+#     end
+#   elseif vim.fn.exepath('rex') then
+#     vim.g["goda_mp#open_browser_fn"] = function(url)
+#       vim.system({ "rex", "run", "--split", "right", "--", "terminal-browser", url })
+#     end
 #   end
 # end
 # """

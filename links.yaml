@@ -37,6 +37,9 @@ links:
   - name: ghostty/config.ghostty
     base: config
 
+  - name: rex
+    base: config
+
   - name: git
     base: config
 

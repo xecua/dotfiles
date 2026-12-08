@@ -12,7 +12,8 @@
             "^com\\.microsoft\\.VSCode",
             "^com\\.todesktop\\.230313mzl4w4u92",
             "^com\\.mitchellh\\.ghostty",
-            "^com\\.apidog\\.app"
+            "^com\\.apidog\\.app",
+            "^com\\.superlogical\\.rex"
           ],
           "type": "frontmost_application_if"
         },

@@ -32,6 +32,7 @@ keybind = clear
 # keybind = ctrl+shift+a=select_all
 # keybind = ctrl+shift+c=copy_to_clipboard:mixed
 # keybind = ctrl+shift+v=paste_from_clipboard
+# keybind = global:super+backquote=toggle_quick_terminal
 #
 # keybind = super+n=new_window
 # keybind = super+==increase_font_size:1
@@ -44,7 +45,7 @@ keybind = clear
 # keybind = super+a=select_all
 # keybind = super+c=copy_to_clipboard:mixed
 # keybind = super+v=paste_from_clipboard
-keybind = global:super+backquote=toggle_quick_terminal
+
 keybind = performable:escape=end_search
 keybind = copy=copy_to_clipboard:mixed
 keybind = paste=paste_from_clipboard

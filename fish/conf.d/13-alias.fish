@@ -72,6 +72,7 @@ if status is-interactive
         set -l act_alias podact
         if not type -q docker
             alias docker=podman
+            alias devcontainer=poddevcontainer # 22-function.fish
             set lazydocker_alias lazydocker
             set act_alias act
         end
