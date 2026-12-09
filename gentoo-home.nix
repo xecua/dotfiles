@@ -164,6 +164,7 @@ in
         # android-cli は agents.toolSkills (agents.nix) が入れる
         kache
         netwatch
+        cf
 
         tombi
         rumdl

@@ -48,12 +48,17 @@ if type -q elio
 end
 
 if type -q devcontainer
-    function poddevcontainer --wraps devcontainer
+    set -l devcontainer_alias poddevcontainer
+    if not command -q docker
+        # aliasになってる可能性はあるのでcommand
+        set devcontainer_alias devcontainer
+    end
+    function $devcontainer_alias --wraps devcontainer
         if contains -- $argv[1] outdated features templates
             # docker-pathをオプションに取らないサブコマンド
-            devcontainer $argv
+            command devcontainer $argv
         else
-            devcontainer $argv[1] --docker-path podman $argv[2..-1]
+            command devcontainer $argv[1] --docker-path podman $argv[2..-1]
         end
     end
 end
