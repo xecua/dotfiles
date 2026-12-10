@@ -116,8 +116,6 @@ _zshenv_user_path=(
     "$GOPATH/bin"(N-/)
     "$CARGO_HOME/bin"(N-/)
     "$COURSIER_INSTALL_DIR"(N-/)
-    "$ANDROID_HOME/cmdline-tools/latest/bin"(N-/)
-    "$ANDROID_HOME/platform-tools"(N-/)
     "$ANDROID_HOME/emulator"(N-/)
     "$NPM_CONFIG_PREFIX/bin"(N-/)
     "$PNPM_HOME"(N-/)

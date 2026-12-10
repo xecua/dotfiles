@@ -66,6 +66,12 @@ in
           paths = [ "${./latexindent/setting.yaml}" ];
         };
       };
+
+      # platform-tools は PATH に入れず adb だけ出す (ANDROID_HOME は .zshenv と揃える)
+      adb = {
+        target = ".local/bin/adb";
+        source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/android/sdk/platform-tools/adb";
+      };
     };
 
     # This value determines the Home Manager release that your configuration is

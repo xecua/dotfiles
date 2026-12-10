@@ -80,8 +80,13 @@
       }
     ]
   },
+  "skillOverrides": {
+    "anthropic-skills:docs": "name-only",
+    "anthropic-skills:docx": "name-only",
+    "anthropic-skills:pptx": "name-only",
+    "anthropic-skills:xlsx": "name-only"
+  },
   "enabledPlugins": {
-    "skill-creator@claude-plugins-official": true,
     "codex@openai-codex": true
   },
   "extraKnownMarketplaces": {
