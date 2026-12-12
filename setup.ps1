@@ -32,6 +32,9 @@ function Resolve-BasePath([string]$Base, [string]$Path) {
     if ([string]::IsNullOrEmpty($bases[$Base])) {
         throw "Base '$Base' could not be resolved"
     }
+    if ([string]::IsNullOrEmpty($Path)) {
+        return [System.IO.Path]::GetFullPath($bases[$Base])
+    }
     return [System.IO.Path]::GetFullPath((Join-Path $bases[$Base] $Path))
 }
 

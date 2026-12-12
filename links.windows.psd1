@@ -11,23 +11,25 @@
 #   Target    : リンク先。リポジトリルートからの相対パス。省略時は Name
 #   Condition : 'Exists' を指定すると、Target が存在しない場合はスキップする
 #
-# Env: ユーザー環境変数として登録するもの。値は Links と同じ Base + Path で指定する
+# Env: ユーザー環境変数として登録するもの。値は Links と同じ Base + Path で指定する (Path は省略可)
+#
+# XDG_CONFIG_HOME = %APPDATA%、XDG_DATA_HOME = %LOCALAPPDATA% として扱う
 
 @{
     Links = @(
-        # Git for Windows は ~/.config/git/config も読む
-        @{ Name = '.config\git'; Base = 'Home'; Target = 'git' }
+        # Git for Windows は $XDG_CONFIG_HOME/git/config を読む
+        @{ Name = 'git'; Base = 'AppData' }
 
         # ripgrep は既定の設定ファイルを持たないので、Env の RIPGREP_CONFIG_PATH で指す
-        @{ Name = '.config\ripgrep'; Base = 'Home'; Target = 'ripgrep' }
+        @{ Name = 'ripgrep'; Base = 'AppData' }
 
         # fd の Windows でのグローバル ignore は %APPDATA%\fd\ignore
         @{ Name = 'fd'; Base = 'AppData' }
 
-        # stdpath('config') は %LOCALAPPDATA%\nvim
-        @{ Name = 'nvim'; Base = 'LocalAppData' }
+        # stdpath('config') は $XDG_CONFIG_HOME\nvim (未設定なら %LOCALAPPDATA%\nvim)
+        @{ Name = 'nvim'; Base = 'AppData' }
 
-        # starship は Windows でも ~/.config/starship.toml
+        # starship は XDG_CONFIG_HOME を見ず、STARSHIP_CONFIG が無ければ ~/.config/starship.toml 固定
         @{ Name = '.config\starship.toml'; Base = 'Home'; Target = 'starship.toml' }
 
         # 設定ダイアログで保存すると config.xml が置き換えられることがある
@@ -41,6 +43,8 @@
     )
 
     Env = @{
-        RIPGREP_CONFIG_PATH = @{ Base = 'Home'; Path = '.config\ripgrep\ripgreprc' }
+        XDG_CONFIG_HOME     = @{ Base = 'AppData' }
+        XDG_DATA_HOME       = @{ Base = 'LocalAppData' }
+        RIPGREP_CONFIG_PATH = @{ Base = 'AppData'; Path = 'ripgrep\ripgreprc' }
     }
 }
