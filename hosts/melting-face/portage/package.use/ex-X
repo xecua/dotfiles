@@ -1,5 +1,6 @@
 # Xフラグを徐々に外していくよん
-x11-terms/ghostty -X
+# move x11-terms/ghostty gui-terms/ghostty
+gui-terms/ghostty -X
 app-crypt/gcr -X
 app-crypt/seahorse -X
 app-crypt/pinentry -X

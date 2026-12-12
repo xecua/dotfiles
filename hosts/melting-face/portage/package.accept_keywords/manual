@@ -23,7 +23,9 @@ app-shells/zoxide
 app-text/lemminx-bin::gentoo-zh
 app-text/markdown-oxide
 app-text/texlab
+app-text/tinymist
 dev-cpp/sdbus-c++
+dev-lang/idris2
 dev-lang/rust-bin
 dev-lang/zig-bin
 dev-libs/libuv
@@ -32,10 +34,15 @@ dev-libs/tree-sitter*
 dev-lua/luv
 dev-util/act
 dev-util/difftastic
+dev-util/hunk-bin
 dev-util/opencode-bin
 dev-util/radare2
+dev-util/ruff
 dev-util/sccache
+dev-util/tombi
 dev-util/tree-sitter-cli
+dev-util/ty
+dev-util/vscode-langservers-extracted
 dev-vcs/gibo
 dev-vcs/git
 dev-vcs/git-extras
@@ -57,6 +64,8 @@ gui-apps/wf-recorder
 gui-apps/wlr-randr
 gui-apps/xremap
 gui-apps/xwayland-satellite
+gui-terms/ghostty
+gui-terms/ghostty-terminfo
 gui-wm/niri
 kde-misc/kdeconnect
 media-fonts/udev-gothic
@@ -71,7 +80,4 @@ sys-apps/bat-extras
 sys-apps/hexyl
 sys-apps/rootlesskit
 sys-fs/ncdu
-www-client/vivaldi-snapshot
 x11-misc/clipse
-x11-terms/ghostty
-x11-terms/ghostty-terminfo

@@ -20,8 +20,6 @@
 =gui-libs/gtk4-layer-shell-1.1.1-r1 ~amd64
 # required by wild (argument)
 =sys-devel/wild-0.8.0 ~amd64
-# required by idris2 (argument)
-=dev-lang/idris2-0.7.0-r2 ~amd64
 # required by app-containers/container-libs-0.69.0::gentoo[extra]
 # required by app-containers/podman-6.1.2::gentoo
 # required by @__auto_slot_operator_replace_installed__ (argument)
