@@ -57,6 +57,7 @@ keybind = ctrl+\=ignore
 
 keybind = ctrl+q>c=new_tab
 keybind = ctrl+q>shift+\=new_split:right
+keybind = ctrl+q>|=new_split:right
 keybind = ctrl+q>-=new_split:down
 keybind = ctrl+q>h=goto_split:left
 keybind = ctrl+q>j=goto_split:down
