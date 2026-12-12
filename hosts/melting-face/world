@@ -46,6 +46,7 @@ app-shells/zsh
 app-text/lemminx-bin
 app-text/markdown-oxide
 app-text/texlab
+app-text/tinymist
 app-text/zathura-meta
 dev-cpp/cli11
 dev-cpp/sdbus-c++

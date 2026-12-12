@@ -2,7 +2,6 @@ app-admin/bitwarden-desktop-bin
 app-admin/doasedit
 app-containers/podman
 app-containers/podman-compose
-app-containers/podman-tui
 app-containers/slirp4netns
 app-crypt/yubioath-flutter-bin
 app-editors/neovim **
@@ -35,14 +34,10 @@ dev-lua/luv
 dev-util/act
 dev-util/difftastic
 dev-util/hunk-bin
-dev-util/opencode-bin
-dev-util/radare2
 dev-util/ruff
 dev-util/sccache
 dev-util/tombi
 dev-util/tree-sitter-cli
-dev-util/ty
-dev-util/vscode-langservers-extracted
 dev-vcs/gibo
 dev-vcs/git
 dev-vcs/git-extras
@@ -56,10 +51,6 @@ gui-apps/swaylock-effects
 gui-apps/tuigreet
 gui-apps/walker
 gui-apps/waybar **
-gui-apps/wayidle
-gui-apps/waylock
-gui-apps/waypipe
-gui-apps/wev
 gui-apps/wf-recorder
 gui-apps/wlr-randr
 gui-apps/xremap
@@ -80,4 +71,3 @@ sys-apps/bat-extras
 sys-apps/hexyl
 sys-apps/rootlesskit
 sys-fs/ncdu
-x11-misc/clipse
