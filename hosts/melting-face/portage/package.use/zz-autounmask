@@ -18,9 +18,6 @@
 # required by mail-mta/proton-mail-bridge-3.10.0-r1::gentoo[gui]
 # required by proton-mail-bridge (argument)
 >=dev-qt/qtbase-6.7.0-r2 icu
-# required by media-gfx/graphviz-9.0.0::gentoo
-# required by media-gfx/graphviz (argument)
->=media-libs/gd-2.3.3-r4 fontconfig
 # required by virtual/rust-1.77.1::gentoo
 # required by sys-apps/bat-extras-2023.09.19-r1::guru
 # required by bat-extras (argument)
