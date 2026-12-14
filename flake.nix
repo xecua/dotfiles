@@ -24,22 +24,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    quien = {
-      url = "github:retlehs/quien/v0.12.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    elio = {
-      # Rustがlatestじゃないといけないのでnixpkgsを追従させない
-      url = "github:elio-fm/elio/main";
-    };
-    goda-mp = {
-      url = "github:airRnot1106/goda-mp.vim";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    zeta = {
-      url = "github:lentilus/zeta";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    quien.url = "github:retlehs/quien/v0.12.0";
+    elio.url = "github:elio-fm/elio/main";
+    goda-mp.url = "github:airRnot1106/goda-mp.vim";
+    zeta.url = "github:lentilus/zeta";
+    mddog.url = "github:qu8n/mddog";
 
     file-search-skill = {
       url = "github:netresearch/file-search-skill";

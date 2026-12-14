@@ -159,16 +159,17 @@ complete -c kache -n "__fish_kache_using_subcommand status" -s h -l help -d 'Pri
 complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -l json -d 'Machine-readable JSON on stdout, on commands that support it'
 complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -s h -l help -d 'Print help'
 complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -f -a "explain" -d 'Print the canonical key inputs of one rustc invocation as JSON. Does not run rustc'
-complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -f -a "diff" -d 'Name the fields that differ between two key-input JSON documents'
+complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -f -a "diff" -d 'Compare two key-input documents or the recorded link inputs in two build traces'
 complete -c kache -n "__fish_kache_using_subcommand key; and not __fish_seen_subcommand_from explain diff help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from explain" -l rustc-version -d '`rustc -vV` text. Without it, the host line is left out. This command does not run rustc' -r
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from explain" -l rustc-version-file -d 'File containing `rustc -vV` text. This command does not run rustc' -r -F
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from explain" -l json -d 'Machine-readable JSON on stdout, on commands that support it'
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from explain" -s h -l help -d 'Print help'
+complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from diff" -l link-trace -d 'Compare one crate’s recorded link inputs in two trace files' -r
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from diff" -l json -d 'Machine-readable JSON on stdout, on commands that support it'
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from diff" -s h -l help -d 'Print help'
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from help" -f -a "explain" -d 'Print the canonical key inputs of one rustc invocation as JSON. Does not run rustc'
-complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from help" -f -a "diff" -d 'Name the fields that differ between two key-input JSON documents'
+complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from help" -f -a "diff" -d 'Compare two key-input documents or the recorded link inputs in two build traces'
 complete -c kache -n "__fish_kache_using_subcommand key; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c kache -n "__fish_kache_using_subcommand explain" -l root -d 'Without a crate: only builds recorded for this build tree' -r -F
 complete -c kache -n "__fish_kache_using_subcommand explain" -l all -d 'List every skip and passthrough across the retained build history, with counts by reason and the affected crates'
@@ -245,7 +246,7 @@ complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcom
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from daemon" -f -a "uninstall" -d 'Remove the daemon service'
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from daemon" -f -a "log" -d 'Stream daemon logs'
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from key" -f -a "explain" -d 'Print the canonical key inputs of one rustc invocation as JSON. Does not run rustc'
-complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from key" -f -a "diff" -d 'Name the fields that differ between two key-input JSON documents'
+complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from key" -f -a "diff" -d 'Compare two key-input documents or the recorded link inputs in two build traces'
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from config" -f -a "get" -d 'Read a value explicitly set in the selected file'
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from config" -f -a "list" -d 'List values explicitly set in the selected file'
 complete -c kache -n "__fish_kache_using_subcommand help; and __fish_seen_subcommand_from config" -f -a "set" -d 'Set a known configuration key; accepts TOML values or an unquoted string'
