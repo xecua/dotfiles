@@ -1,6 +1,5 @@
 app-admin/bitwarden-desktop-bin
 app-admin/doasedit
-app-containers/lazydocker
 app-containers/podman
 app-crypt/yubioath-flutter-bin
 app-editors/neovim **
@@ -21,7 +20,7 @@ app-text/texlab
 app-text/tinymist
 app-text/typst
 dev-lang/idris2
-dev-lang/zig-bin
+dev-lang/zig
 dev-libs/libfmt
 dev-libs/libutf8proc
 dev-util/cargo-license
@@ -37,7 +36,6 @@ dev-vcs/git-extras
 dev-vcs/git-filter-repo
 dev-vcs/lazygit
 dev-zig/zls
-games-puzzle/pipewalker
 gui-apps/awww
 gui-apps/kanshi
 gui-apps/niri-float-sticky
@@ -45,8 +43,6 @@ gui-apps/showmethekey
 gui-apps/swaylock-effects
 gui-apps/walker
 gui-apps/waybar **
-gui-apps/wayidle
-gui-apps/waylock
 gui-apps/wf-recorder
 gui-apps/xremap
 gui-libs/gtk4-layer-shell
@@ -71,3 +67,4 @@ sys-apps/hexyl
 sys-devel/wild
 www-client/vivaldi
 app-misc/pastel
+dev-libs/libghostty-vt # neovim-9999 requires, but currently not declared as dependency
