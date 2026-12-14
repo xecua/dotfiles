@@ -1,4 +1,5 @@
 app-admin/doas persist
+app-text/zathura-meta pdf epub
 dev-lang/rust-bin rust-analyzer clippy rust-src
 dev-libs/tree-sitter-bash -python
 dev-qt/qt5compat icu

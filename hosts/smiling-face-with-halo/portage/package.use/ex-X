@@ -9,6 +9,7 @@ sys-process/psmisc -X
 sys-apps/hwloc -X
 sys-apps/groff -X
 media-libs/libsdl3 -X
+x11-misc/dunst -X
 
 # font: 個別のIUSEにあったら定義してないとダメっぽい
 media-fonts/* -X
