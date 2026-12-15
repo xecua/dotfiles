@@ -94,10 +94,6 @@ links:
     base: config
     recursive: true
 
-  - name: tmux
-    base: config
-    recursive: true
-
   - name: elephant
     base: config
 

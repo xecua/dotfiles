@@ -65,27 +65,6 @@ function get-confirmation
     test "$answer" = y -o "$answer" = Y
 end
 
-# https://qiita.com/mkeeda/items/c5fa878436f1cc957892
-function attach_tmux_session_if_needed
-    set -f ID (tmux list-sessions)
-    if test -z "$ID"
-        exec tmux new-session
-        return
-    end
-
-    set -f new_session "Create New Session"
-    set -f no_session "Start shell without tmux"
-    set -f ID (string collect $ID $new_session $no_session | fzf | cut -d: -f1)
-
-    if test "$ID" = "$new_session"
-        exec tmux new-session
-    else if test "$ID" = "$no_session"
-        return
-    else if test -n "$ID"
-        exec tmux attach-session -t "$ID"
-    end
-end
-
 function new_zmx_session
     exec zmx attach (string join '-' (shuf -n 2 /usr/share/dict/words)) fish
 end
