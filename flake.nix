@@ -13,17 +13,8 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixgl = {
-      # url = "github:nix-community/nixGL";
-      # https://github.com/nix-community/nixGL/pull/223
-      url = "github:TheTeXnician/nixGL/update-for-latest-nixpkgs";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mcp-servers-nix = {
-      url = "github:natsukium/mcp-servers-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
+    mcp-servers-nix.url = "github:natsukium/mcp-servers-nix";
     quien.url = "github:retlehs/quien/v0.12.0";
     elio.url = "github:elio-fm/elio/main";
     goda-mp.url = "github:airRnot1106/goda-mp.vim";
@@ -57,7 +48,6 @@
       flake-parts,
       nixpkgs,
       home-manager,
-      nixgl,
       mcp-servers-nix,
       ...
     }:
@@ -112,23 +102,9 @@
             aarch64-darwin = inputs.nixpkgs-darwin;
           };
           mkHomeManagerConfiguration =
-            {
-              system,
-              homeModule,
-              gpuWrapper ? null,
-              nvidiaVersion ? null,
-              nvidiaHash ? null,
-            }:
+            { system, homeModule }:
             let
               pkgs = import nixpkgsFor.${system} { inherit system; };
-              nixglPackages =
-                if nvidiaVersion == null then
-                  nixgl.packages.${system}
-                else
-                  nixgl.packages.${system}
-                  // (pkgs.callPackage "${nixgl}/nixGL.nix" {
-                    inherit nvidiaVersion nvidiaHash;
-                  });
             in
             home-manager.lib.homeManagerConfiguration {
               inherit pkgs;
@@ -139,9 +115,6 @@
               ];
               extraSpecialArgs = {
                 inherit inputs;
-              }
-              // nixpkgs.lib.optionalAttrs (gpuWrapper != null) {
-                inherit gpuWrapper nixglPackages;
               };
             };
         in
@@ -149,15 +122,10 @@
           homeConfigurations = {
             "xecua@melting-face" = mkHomeManagerConfiguration {
               system = "x86_64-linux";
-              gpuWrapper = "mesa";
               homeModule = ./gentoo-home.nix;
             };
             "xecua@smiling-face-with-halo" = mkHomeManagerConfiguration {
               system = "x86_64-linux";
-              gpuWrapper = "nvidia";
-              nvidiaVersion = "595.84"; # オープンソース版をclangでビルドするとバージョンが取れないっぽい
-              # .runファイルのhash(pureにするために必要)。バージョン上げたときは一旦そのままswitchしてみて、正しい値に置換するとよい
-              nvidiaHash = "sha256-mcQE5SExvye8ptoCaNzOPr7cenOrF0BxqZXPGmxeugY=";
               homeModule = ./gentoo-home.nix;
             };
             "xecua@apple" = mkHomeManagerConfiguration {

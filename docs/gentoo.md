@@ -36,9 +36,10 @@ Nixによって得られる再現性のことはあんまり気にしてない
 試してないだけの人もいる
 
 - zlib (kevin/cantwell/zlib)
-- xwayland-satellite
 - android sdk?
 - modvendor (go)
+- rex-server
+  - clientは未定。rex-runeはIMEの処理が甘い
 
 ## direnv + nix-direnv
 

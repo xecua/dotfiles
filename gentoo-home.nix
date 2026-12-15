@@ -1,24 +1,12 @@
 {
   pkgs,
   pkgsUnstable,
-  # gpuWrapper,
-  # nixglPackages,
   config,
   inputs,
   # lib,
   ...
 }:
 let
-  # installScripts =
-  #   if gpuWrapper == "mesa" then
-  #     [ "mesa" ]
-  #   else if gpuWrapper == "nvidia" then
-  #     [
-  #       "mesa"
-  #       "nvidia"
-  #     ]
-  #   else
-  #     [ ];
   yamlFormatter = pkgs.formats.yaml { };
 in
 {
@@ -30,12 +18,6 @@ in
       inherit (config.nixpkgs) config;
     };
   };
-
-  # targets.genericLinux.nixGL = {
-  #   packages = nixglPackages;
-  #   defaultWrapper = gpuWrapper;
-  #   installScripts = installScripts;
-  # };
 
   nix = {
     package = pkgs.nix;
@@ -136,10 +118,8 @@ in
         typos-lsp
 
         hayagriva
-        # xwayland-satellite # これもnixGLいりそう
         usage
         jnv
-        # (config.lib.nixGL.wrap neovide) # 動かねえ……
         typescript-go
 
         (writeShellScriptBin "stylelint-language-server" ''
