@@ -25,14 +25,6 @@
 # required by gui-apps/nwg-displays-0.3.22::guru
 # required by nwg-displays (argument)
 >=gui-libs/gtk-layer-shell-0.8.2 introspection
-# required by gui-terms/ghostty-1.0.1-r1::gentoo[system-freetype,system-harfbuzz]
-# required by ghostty (argument)
->=media-libs/freetype-2.13.3 harfbuzz
-# required by gui-terms/ghostty-terminfo-1.1.2::gentoo
-# required by gui-terms/ghostty-1.1.2::gentoo
-# required by @selected
-# required by @world (argument)
->=sys-libs/ncurses-6.5_p20250125 minimal
 # required by media-libs/vips-8.16.1::gentoo[pdf]
 # required by gui-apps/walker-0.12.0::guru
 # required by walker (argument)

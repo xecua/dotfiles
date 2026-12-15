@@ -8,6 +8,7 @@ dev-vcs/git -perl -webdav keyring
 gui-apps/kanshi varlink
 gui-apps/waybar network tray evdev experimental mpris backlight niri
 gui-apps/xremap wlroots
+gui-apps/xwayland-satellite fontconfig
 gui-libs/greetd man
 llvm-core/lld zstd
 llvm-core/llvm zstd binutils-plugin z3

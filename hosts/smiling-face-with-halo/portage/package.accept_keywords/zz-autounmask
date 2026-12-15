@@ -54,3 +54,6 @@
 # required by @selected
 # required by @world (argument)
 =app-containers/netavark-2.1.0 ~amd64
+# required by gui-terms/ghostty-1.4.0-r2::gentoo
+# required by ghostty (argument)
+=gui-terms/ghostty-terminfo-1.4.0 ~amd64

@@ -10,6 +10,7 @@ app-misc/dasel
 app-misc/elephant
 app-misc/ghq
 app-misc/jaq
+app-misc/pastel
 app-office/obsidian
 app-shells/fzf
 app-shells/vivid
@@ -22,10 +23,10 @@ app-text/typst
 dev-lang/idris2
 dev-lang/zig
 dev-libs/libfmt
+dev-libs/libghostty-vt # neovim-9999 requires, but currently not declared as dependency
 dev-libs/libutf8proc
 dev-util/cargo-license
 dev-util/difftastic
-dev-util/hunk-bin
 dev-util/sccache
 dev-util/tombi
 dev-util/ty
@@ -45,9 +46,9 @@ gui-apps/walker
 gui-apps/waybar **
 gui-apps/wf-recorder
 gui-apps/xremap
+gui-apps/xwayland-satellite
 gui-libs/gtk4-layer-shell
 gui-terms/ghostty
-gui-terms/ghostty-terminfo
 gui-wm/niri
 kde-misc/kdeconnect
 mail-client/proton-mail-bin
@@ -66,5 +67,3 @@ sys-apps/bat-extras
 sys-apps/hexyl
 sys-devel/wild
 www-client/vivaldi
-app-misc/pastel
-dev-libs/libghostty-vt # neovim-9999 requires, but currently not declared as dependency

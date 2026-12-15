@@ -63,7 +63,6 @@ dev-util/cargo-license
 dev-util/ccache
 dev-util/difftastic
 dev-util/github-cli
-dev-util/hunk-bin
 dev-util/pkgdev
 dev-util/ruff
 dev-util/sccache
@@ -96,6 +95,7 @@ gui-apps/waybar
 gui-apps/wf-recorder
 gui-apps/wl-clipboard
 gui-apps/xremap
+gui-apps/xwayland-satellite
 gui-libs/xdg-desktop-portal-wlr
 gui-terms/ghostty
 gui-wm/niri
