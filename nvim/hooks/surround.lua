@@ -34,6 +34,7 @@ local function is_operator_surround_disabled_buffer()
         "qf",
         "fugitive",
         "gitsigns-blame",
+        "gitsigns-diff",
     }, filetype)
 end
 

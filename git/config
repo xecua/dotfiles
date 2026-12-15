@@ -43,10 +43,6 @@
 	sdd = -c core.pager=delta show
 	ldd = -c core.pager=delta log -p
 
-	dh = -c core.pager='hunk pager' diff
-	sdh = -c core.pager='hunk pager' show
-	ldh = -c core.pager='hunk pager' log -p
-
 	l = log --date=iso-local
 	ls = log --date=iso-local --stat
 	lp = log --date=iso-local --remerge-diff

@@ -277,11 +277,13 @@ repo = 'ryanoasis/vim-devicons'
 repo = 'tpope/vim-fugitive'
 lua_add = """
 vim.keymap.set('n', '<Leader>gl', '<Cmd>Git log -p %<CR>')
-vim.keymap.set('n', '<Leader>gs', '<Cmd>Git<CR>')
 """
 
 [[plugins]]
 repo = 'lewis6991/gitsigns.nvim'
+lua_add = """
+vim.keymap.set('n', '<Leader>gs', '<Cmd>Gitsigns diff<CR>')
+"""
 lua_source = """
 require('gitsigns').setup({
   signcolumn = false,
@@ -311,7 +313,6 @@ require('gitsigns').setup({
 [plugins.ftplugin]
 lua_gitsigns-blame = """
 vim.keymap.set("n", "q", "<Cmd>q<CR>", { buffer = 0 })
-vim.keymap.del("n", { "sa", "sd", "sr" }, { buffer = 0 })
 """
 
 # autocomplete matching brace/quotation
