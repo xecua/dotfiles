@@ -16,8 +16,8 @@ import (
 func main() {
 	b := pm.New()
 
-	b.AddProtocol(git.New())
-	b.AddExt(installer.New())
+	b.AddProtocol(git.New(git.Params{}))
+	b.AddExt(installer.New(installer.Params{}))
 
 	b.SetConfig(func(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		tomls := []string{"common.toml"}

@@ -55,8 +55,8 @@ func main() {
 
 	p := newSkk()
 	if p != nil {
-		b.AddSource(skk.New(p))
-		b.AddSource(skkokuri.New(p))
+		b.AddSource(skk.New(p, skk.Params{}))
+		b.AddSource(skkokuri.New(p, skkokuri.Params{}))
 	}
 
 	configure(b)

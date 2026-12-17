@@ -26,8 +26,30 @@ import (
 func main() {
 	b := fi.New()
 
-	b.AddUI(ff.New())
-	b.AddUI(filer.New())
+	b.AddUI(ff.New(ff.Params{
+		OverwriteStatusline:   new(false),
+		PreviewFloating:       true,
+		PreviewFloatingBorder: "single",
+		PreviewRow:            -1,
+		PreviewWidth:          "&columns",
+		FloatingBlend:         30,
+		StartAutoAction:       true,
+		AutoAction: ff.AutoAction{
+			Name: "preview",
+			Sync: new(false),
+		},
+		Highlights: map[string]string{
+			"floating": "Normal",
+		},
+	}))
+	b.AddUI(filer.New(filer.Params{
+		Split:               "vertical",
+		SplitDirection:      "topleft",
+		WinWidth:            "&columns / 6",
+		OverwriteStatusline: new(false),
+		Sort:                "natural",
+		SortTreesFirst:      true,
+	}))
 
 	// TODO: lsp symbol
 	b.AddSource(rg.New(rg.Params{MaxEnqueSize: 1000, Args: []string{"--json"}}))
@@ -39,7 +61,7 @@ func main() {
 	b.AddSourceAs("fdall", fileexternal.New(fileexternal.Params{
 		Cmd: []string{"fd", "--type", "file", "--hidden", "--no-ignore-vcs"},
 	}))
-	b.AddSource(pmfi.New())
+	b.AddSource(pmfi.New(pmfi.Params{}))
 	b.AddSource(sourceqflist.New())
 	b.AddSource(sourceloclist.New())
 
@@ -51,7 +73,7 @@ func main() {
 	b.AddFilter(sorterfuzzy.New())
 	b.AddFilter(converterhldir.New(converterhldir.Params{}))
 
-	b.AddKind(kindfile.New())
+	b.AddKind(kindfile.New(kindfile.Params{}))
 	b.AddKind(word.New())
 
 	b.AddColumn(filename.New(filename.DefaultParams()))
@@ -64,32 +86,6 @@ func main() {
 func configure(b *fi.Builder) {
 	b.PatchGlobal(fi.Options{
 		UI: "ff",
-		UIParams: map[string]fi.Params{
-			"ff": {
-				"overwriteStatusline":   false,
-				"previewFloating":       true,
-				"previewFloatingBorder": "single",
-				"previewRow":            -1,
-				"previewWidth":          "&columns",
-				"floatingBlend":         30,
-				"startAutoAction":       true,
-				"autoAction": map[string]any{
-					"name": "preview",
-					"sync": false,
-				},
-				"highlights": map[string]any{
-					"floating": "Normal",
-				},
-			},
-			"filer": {
-				"split":               "vertical",
-				"splitDirection":      "topleft",
-				"winWidth":            "&columns / 6",
-				"overwriteStatusline": false,
-				"sort":                "natural",
-				"sortTreesFirst":      true,
-			},
-		},
 		UIOptions: map[string]fi.UIOptions{
 			"_":     {FilterPrompt: new("Filter> ")},
 			"filer": {Persist: new(true)},

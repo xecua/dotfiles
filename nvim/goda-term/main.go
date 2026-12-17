@@ -8,18 +8,13 @@ import (
 func main() {
 	b := term.New()
 
-	b.AddUI(terminal.New())
+	b.AddUI(terminal.New(terminal.Params{
+		Split:       "farright",
+		Command:     []string{"zsh"},
+		StartInsert: true,
+	}))
 
-	b.PatchGlobal(term.Options{
-		UI: "terminal",
-		UIParams: map[string]term.Params{
-			"terminal": {
-				"split":       "farright",
-				"command":     []string{"zsh"},
-				"startInsert": true,
-			},
-		},
-	})
+	b.PatchGlobal(term.Options{UI: "terminal"})
 
 	b.Main()
 }

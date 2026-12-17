@@ -1,5 +1,6 @@
 if status is-interactive
     if test -n "$GHOSTTY_RESOURCES_DIR"
+        or test "$TERM_PROGRAM" = rex
         # Ghostty supports Kitty graphics protocol
         set -x TIMG_PIXELATION kitty
     end
