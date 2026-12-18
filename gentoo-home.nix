@@ -103,11 +103,10 @@ in
         sqls
         lazydocker
         termshot
-        # browsr
-        # gogup # いるかなあ
         captive-browser
         google-clasp
-        f2
+        f2 # rename
+        q # DNS client
 
         oxfmt
         oxlint
