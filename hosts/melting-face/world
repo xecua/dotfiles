@@ -22,6 +22,7 @@ app-laptop/laptop-mode-tools
 app-misc/brightnessctl
 app-misc/claude-desktop
 app-misc/dasel
+app-misc/fastfetch
 app-misc/ghq
 app-misc/jaq
 app-misc/neofetch
@@ -46,6 +47,7 @@ app-text/texlab
 app-text/tinymist
 app-text/typst
 app-text/zathura-meta
+dev-build/just
 dev-cpp/sdbus-c++
 dev-go/delve
 dev-go/gopls
@@ -53,8 +55,10 @@ dev-java/openjdk-bin
 dev-lang/go
 dev-lang/idris2
 dev-lang/rust-bin
+dev-libs/libghostty-vt
 dev-libs/libutf8proc
 dev-libs/light
+dev-libs/tree-sitter-meta
 dev-python/uv
 dev-util/act
 dev-util/breakpad
@@ -66,6 +70,7 @@ dev-util/ruff
 dev-util/sccache
 dev-util/tombi
 dev-util/tree-sitter-cli
+dev-util/ty
 dev-vcs/gibo
 dev-vcs/git
 dev-vcs/git-extras
@@ -73,6 +78,7 @@ dev-vcs/git-filter-repo
 dev-vcs/lazygit
 dev-zig/zls
 gnome-base/dconf-editor
+gnome-base/gnome-keyring
 gnome-base/gvfs
 gui-apps/awww
 gui-apps/kanshi
@@ -87,15 +93,17 @@ gui-apps/wf-recorder
 gui-apps/wl-clipboard
 gui-apps/xremap
 gui-apps/xwayland-satellite
-gui-libs/greetd
 gui-terms/ghostty
 gui-wm/niri
 kde-misc/kdeconnect
 llvm-core/lldb
 media-fonts/corefonts
+media-fonts/fontawesome
+media-fonts/harano-aji-fonts
 media-fonts/noto
 media-fonts/noto-cjk
 media-fonts/noto-emoji
+media-fonts/roboto
 media-fonts/symbols-nerd-font
 media-fonts/udev-gothic
 media-gfx/imagemagick
@@ -109,6 +117,7 @@ media-sound/mpd-mpris
 media-sound/pavucontrol-qt
 media-sound/playerctl
 media-sound/spotify
+media-video/pipewire
 media-video/v4l2loopback
 net-analyzer/ngrep
 net-analyzer/nmap
@@ -116,11 +125,11 @@ net-analyzer/traceroute
 net-analyzer/trippy
 net-im/discord
 net-libs/nodejs
+net-misc/ipcalc
 net-wireless/blueman
 net-wireless/iwd
 sci-libs/libqalculate
 sci-ml/llama-cpp
-sys-apps/accountsservice
 sys-apps/bat
 sys-apps/bat-extras
 sys-apps/dbus-broker
@@ -132,6 +141,7 @@ sys-apps/hexyl
 sys-apps/lshw
 sys-apps/miscfiles
 sys-apps/pciutils
+sys-apps/portage
 sys-apps/pv
 sys-apps/ripgrep
 sys-apps/xdg-desktop-portal-gtk
@@ -148,12 +158,10 @@ sys-fs/btrfs-progs
 sys-fs/exfatprogs
 sys-fs/fuse-exfat
 sys-fs/ntfs3g
+sys-kernel/dkms
 sys-kernel/gentoo-sources
 sys-kernel/installkernel
 sys-kernel/linux-firmware
-sys-power/cpupower
-sys-power/power-profiles-daemon
-sys-power/powertop
 sys-process/bottom
 sys-process/lsof
 www-client/vivaldi

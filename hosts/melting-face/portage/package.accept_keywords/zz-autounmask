@@ -11,16 +11,3 @@
 # required by @selected
 # required by @world (argument)
 =kde-frameworks/kf-env-6 ~amd64
-# required by wild (argument)
-=sys-devel/wild-0.8.0 ~amd64
-# required by app-containers/container-libs-0.69.0::gentoo[extra]
-# required by app-containers/podman-6.1.2::gentoo
-# required by @__auto_slot_operator_replace_installed__ (argument)
-=app-containers/netavark-2.1.0 ~amd64
-# required by app-containers/netavark-2.1.0::gentoo
-# required by app-containers/container-libs-0.69.0::gentoo[extra]
-# required by app-containers/podman-6.1.2::gentoo
-# required by @__auto_slot_operator_replace_installed__ (argument)
-=app-containers/aardvark-dns-2.1.0 ~amd64
-# required by @__auto_slot_operator_replace_installed__ (argument)
-=app-containers/podman-9999 **

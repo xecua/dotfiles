@@ -1,7 +1,5 @@
 app-admin/bitwarden-desktop-bin
 app-admin/doasedit
-app-containers/podman
-app-containers/podman-compose
 app-crypt/yubioath-flutter-bin
 app-editors/neovim **
 app-i18n/fcitx
@@ -59,6 +57,7 @@ gui-terms/ghostty
 gui-terms/ghostty-terminfo
 gui-wm/niri
 kde-misc/kdeconnect
+media-fonts/harano-aji-fonts
 media-fonts/udev-gothic
 media-gfx/timg
 media-sound/bluez-alsa
@@ -69,3 +68,4 @@ media-video/v4l2loopback
 sci-ml/llama-cpp::gentoo-zh
 sys-apps/bat-extras
 sys-apps/hexyl
+sys-devel/wild
