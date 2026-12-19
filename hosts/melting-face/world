@@ -26,7 +26,6 @@ app-misc/ghq
 app-misc/jaq
 app-misc/neofetch
 app-misc/pastel
-app-misc/tmux
 app-misc/trash-cli
 app-office/obsidian
 app-portage/cpuid2cpuflags
@@ -45,8 +44,8 @@ app-text/lemminx-bin
 app-text/markdown-oxide
 app-text/texlab
 app-text/tinymist
+app-text/typst
 app-text/zathura-meta
-dev-cpp/cli11
 dev-cpp/sdbus-c++
 dev-go/delve
 dev-go/gopls
@@ -54,6 +53,7 @@ dev-java/openjdk-bin
 dev-lang/go
 dev-lang/idris2
 dev-lang/rust-bin
+dev-libs/libutf8proc
 dev-libs/light
 dev-python/uv
 dev-util/act
@@ -61,7 +61,6 @@ dev-util/breakpad
 dev-util/ccache
 dev-util/difftastic
 dev-util/github-cli
-dev-util/hunk-bin
 dev-util/pkgdev
 dev-util/ruff
 dev-util/sccache
@@ -118,7 +117,6 @@ net-analyzer/trippy
 net-im/discord
 net-libs/nodejs
 net-wireless/blueman
-net-wireless/bluez
 net-wireless/iwd
 sci-libs/libqalculate
 sci-ml/llama-cpp
@@ -149,7 +147,6 @@ sys-devel/wild
 sys-fs/btrfs-progs
 sys-fs/exfatprogs
 sys-fs/fuse-exfat
-sys-fs/ncdu
 sys-fs/ntfs3g
 sys-kernel/gentoo-sources
 sys-kernel/installkernel
