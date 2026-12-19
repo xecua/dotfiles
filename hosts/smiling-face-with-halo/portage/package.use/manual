@@ -30,7 +30,7 @@ net-misc/openssh libedit
 sys-apps/portage gentoo-dev
 sys-apps/systemd homed cryptsetup policykit
 sys-auth/pambase homed
-sys-boot/refind btrfs ntfs
+sys-boot/refind ntfs
 sys-kernel/installkernel dracut refind systemd uki # ukify
 www-client/vivaldi proprietary-codecs ffmpeg-chromium
 x11-libs/gdk-pixbuf jpeg tiff

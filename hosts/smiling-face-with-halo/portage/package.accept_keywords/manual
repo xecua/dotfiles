@@ -1,6 +1,5 @@
-app-admin/bitwarden-desktop-bin
+/pp-admin/bitwarden-desktop-bin
 app-admin/doasedit
-app-containers/podman
 app-crypt/yubioath-flutter-bin
 app-editors/neovim **
 app-i18n/fcitx-configtool
@@ -25,6 +24,7 @@ dev-lang/zig
 dev-libs/libfmt
 dev-libs/libghostty-vt # neovim-9999 requires, but currently not declared as dependency
 dev-libs/libutf8proc
+dev-libs/tree-sitter-meta
 dev-util/cargo-license
 dev-util/difftastic
 dev-util/sccache

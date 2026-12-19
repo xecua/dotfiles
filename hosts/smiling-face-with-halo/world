@@ -4,7 +4,9 @@ app-admin/doasedit
 app-admin/eclean-kernel
 app-arch/zip
 app-containers/podman
+app-containers/podman-compose
 app-crypt/chntpw
+app-crypt/libu2f-host
 app-crypt/seahorse
 app-crypt/yubikey-manager
 app-crypt/yubioath-flutter-bin
@@ -74,7 +76,6 @@ dev-vcs/gibo
 dev-vcs/git
 dev-vcs/git-extras
 dev-vcs/git-filter-repo
-dev-vcs/git-lfs
 dev-vcs/lazygit
 dev-zig/zls
 games-util/steam-launcher
@@ -82,7 +83,6 @@ gnome-base/dconf-editor
 gnome-base/gnome-keyring
 gnome-base/gvfs
 gui-apps/awww
-gui-apps/grim
 gui-apps/kanshi
 gui-apps/niri-float-sticky
 gui-apps/qt6ct
@@ -96,10 +96,8 @@ gui-apps/wf-recorder
 gui-apps/wl-clipboard
 gui-apps/xremap
 gui-apps/xwayland-satellite
-gui-libs/xdg-desktop-portal-wlr
 gui-terms/ghostty
 gui-wm/niri
-kde-apps/kwalletmanager
 kde-misc/kdeconnect
 mail-client/proton-mail-bin
 media-fonts/corefonts
@@ -156,6 +154,8 @@ sys-boot/refind
 sys-devel/mold
 sys-devel/wild
 sys-fs/btrfs-progs
+sys-fs/fuse-exfat
+sys-fs/ntfs3g
 sys-kernel/dkms
 sys-kernel/gentoo-sources
 sys-kernel/installkernel
