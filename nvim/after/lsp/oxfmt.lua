@@ -39,6 +39,11 @@ return {
             return
         end
 
+        if vim.fs.basename(vim.api.nvim_buf_get_name(bufnr)):match("^claude%-prompt%-.+%.md$") then
+            -- いらん
+            return
+        end
+
         local fname = vim.api.nvim_buf_get_name(bufnr)
         local util = require("lspconfig.util")
 

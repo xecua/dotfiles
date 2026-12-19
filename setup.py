@@ -34,7 +34,12 @@ binary_path = home / ".local" / "bin"
 uname = os.uname()
 
 
-LINK_BASES = {"config": config_home, "home": home, "bin": binary_path}
+LINK_BASES = {
+    "config": config_home,
+    "home": home,
+    "bin": binary_path,
+    "data": data_home,
+}
 
 
 @dataclass

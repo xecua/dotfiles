@@ -1,0 +1,39 @@
+[Desktop Entry]
+Name=Claude
+Comment=Desktop application for Claude.ai
+GenericName=AI Assistant
+Keywords=AI;Chat;Assistant;Claude;Code;LLM;
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 %U
+Icon=claude-desktop
+Type=Application
+StartupNotify=true
+# Matches the Wayland app_id / X11 WM_CLASS Chromium derives from
+# package.json desktopName, so docks group windows under this entry.
+StartupWMClass=com.anthropic.Claude
+# Suppress GNOME's default "New Window" item: it would only focus the main window
+SingleMainWindow=true
+Categories=Utility;Development;
+MimeType=x-scheme-handler/claude;application/vnd.anthropic.mcpb;application/vnd.anthropic.skill;
+TryExec=claude-desktop
+Actions=NeedsInput;ContinueLast;NewChat;NewCode;new-window;
+X-Claude-Generated=true
+
+[Desktop Action NeedsInput]
+Name=応答待ちのセッション
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 "claude://code/needs-input?source=desktop_action"
+
+[Desktop Action ContinueLast]
+Name=前回の Claude Code セッションを続ける
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 "claude://code/continue?session=last&source=desktop_action"
+
+[Desktop Action NewChat]
+Name=新しいチャット
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 "claude://claude.ai/new?surface=chat&source=desktop_action"
+
+[Desktop Action NewCode]
+Name=新しい Claude Code セッション
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 "claude://code/new?source=desktop_action"
+
+[Desktop Action new-window]
+Name=新規ウインドウ
+Exec=claude-desktop --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 "claude://code/new?window=new&source=desktop_action"

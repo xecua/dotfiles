@@ -151,3 +151,7 @@ links:
 
   - name: starship.toml
     base: config
+
+  - name: applications
+    base: data
+    recursive: true

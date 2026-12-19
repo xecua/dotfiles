@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Obsidian
+Comment=A second brain, for you, forever
+Icon=obsidian
+Categories=Office;
+Exec=obsidian --password-store=gnome-libsecret --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4 %U
+TryExec=obsidian
+StartupWMClass=md.obsidian.Obsidian
+MimeType=application/pdf;text/markdown;application/x-obsidian-canvas;application/x-obsidian-base;x-scheme-handler/obsidian;
