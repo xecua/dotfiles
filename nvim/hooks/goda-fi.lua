@@ -164,6 +164,34 @@ vim.keymap.set("n", "p", do_action_ff("togglePreview"), opts_ff)
 vim.keymap.set("n", "h", do_action_ff("collapseItem"), opts_ff)
 vim.keymap.set("n", "l", do_action_ff("expandItem"), opts_ff)
 vim.keymap.set("n", "q", do_action_ff("quit"), opts_ff)
+
+-- フィルタの入力中にプレビューが `normal! zz` を実行するとModeChanged c:nが発火し、goda-skkが無効化されてしまう。
+-- 入力中だけModeChangedを無視し、閉じるときにgoda-skkのリセットを改めて呼ぶ
+local saved_eventignore = nil
+vim.api.nvim_create_autocmd("User", {
+    pattern = "GodaFi:uiOpenFilterWindow",
+    group = augroup,
+    callback = function()
+        if saved_eventignore == nil then
+            saved_eventignore = vim.o.eventignore
+            vim.opt.eventignore:append("ModeChanged")
+        end
+    end,
+})
+vim.api.nvim_create_autocmd("User", {
+    pattern = "GodaFi:uiCloseFilterWindow",
+    group = augroup,
+    callback = function()
+        if saved_eventignore == nil then
+            return
+        end
+        vim.o.eventignore = saved_eventignore
+        saved_eventignore = nil
+        if vim.fn.exists("#goda_skk_enabled#ModeChanged") == 1 then
+            vim.api.nvim_exec_autocmds("ModeChanged", { group = "goda_skk_enabled", pattern = "c:n", modeline = false })
+        end
+    end,
+})
 -- }}}
 
 -- lua_goda-fi-filer {{{

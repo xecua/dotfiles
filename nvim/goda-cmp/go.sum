@@ -6,10 +6,14 @@ github.com/Shougo/goda-cmp.vim v0.11.0 h1:/xNIv7tNiGjkYD5WBRF8iHw30l9LnU0KRkjxEo
 github.com/Shougo/goda-cmp.vim v0.11.0/go.mod h1:QYzyr04N/1FEckcxUBGOidtoKamvJKPwF883xs5HfL8=
 github.com/Shougo/goda-skk.vim v0.32.1 h1:+j2yMbOjShuAydvcIR8jPQtkHZWDEEi1SBNWoui6eZ8=
 github.com/Shougo/goda-skk.vim v0.32.1/go.mod h1:G+ScAOgdFCB8KKlVsVsazeTOFcZ5rfaONuLntlpJQw8=
+github.com/Shougo/goda-skk.vim v0.35.2 h1:nYob1XXR0LG5ARev/7SowAIqi0T0bmXZ10VlxXWrMZw=
+github.com/Shougo/goda-skk.vim v0.35.2/go.mod h1:hRawccDpIRAOmDlZzDMMGGzzo2jpPPmQlvA2l3eWkeE=
 github.com/Shougo/goda.vim v0.22.0 h1:L7u//+8PJO5dmFU4iUqV6HpVhrpjzfBpwrq+c5DCQO4=
 github.com/Shougo/goda.vim v0.22.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
 github.com/airRnot1106/goda-cmp-ext-nvimlsp.vim v0.0.0-20261214040412-fcdf1e8fff24 h1:EUuFMRPMtvXrs02YUQPWF5XBPM1UWkL/yJe5IFwmXN8=
 github.com/airRnot1106/goda-cmp-ext-nvimlsp.vim v0.0.0-20261214040412-fcdf1e8fff24/go.mod h1:WyfflFKw+srCE6VWdlN/mAx1jMddPuGtpCzrYE7clZU=
+github.com/airRnot1106/goda-cmp-ext-nvimlsp.vim v0.0.0-20261221032724-578714fea02c h1:Xvopko1lUfzYvhZmIvQPDG/iK6lnbY3jGLrrRqE77Pw=
+github.com/airRnot1106/goda-cmp-ext-nvimlsp.vim v0.0.0-20261221032724-578714fea02c/go.mod h1:XIGBNnFJ4YdznJX7k0ny5dz/ReTYKL47oBfRiUj9SlQ=
 github.com/delphinus/goda-cmp-ext-fuzzy.vim v0.1.0 h1:Bsj3IOFuBuKAghAr0sAmBDkSVQs2QpblmhYQDtfrTrs=
 github.com/delphinus/goda-cmp-ext-fuzzy.vim v0.1.0/go.mod h1:zLJ0F3Ut0dCdMWw35N2lT0FeFX5IRwc/WnEqVbvvh98=
 go.ymotongpoo.com/pbt v0.8.3 h1:QILJ4qDS8tw2II6MsJn03SD4ESraL4S0lGrnpcsqszw=
