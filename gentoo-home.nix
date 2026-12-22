@@ -88,7 +88,7 @@ in
     # You should not change this value, even if you update Home Manager. If you do
     # want to update the value, then make sure to first check the Home Manager
     # release notes.
-    stateVersion = "26.05"; # Please read the comment before changing.
+    stateVersion = "26.11"; # Please read the comment before changing.
 
     # The home.packages option allows you to install Nix packages into your
     # environment.
@@ -119,7 +119,7 @@ in
         hayagriva
         usage
         jnv
-        typescript-go
+        typescript
 
         (writeShellScriptBin "stylelint-language-server" ''
           exec ${nodejs}/bin/node ${vscode-extensions.stylelint.vscode-stylelint}/share/vscode/extensions/stylelint.vscode-stylelint/dist/index.js "$@"
