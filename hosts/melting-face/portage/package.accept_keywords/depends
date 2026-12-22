@@ -7,9 +7,5 @@ dev-embedded/libdisasm
 dev-util/sh
 # required by gui-apps/waybar, media-sound/mpd, app-i18n/fcitx
 dev-libs/libfmt
-# required by app-editors/neovim
-dev-libs/libutf8proc
-# required by gui-apps/kanshi
-dev-libs/libvarlink
 # required by gui-apps/kanshi
 dev-libs/vali
