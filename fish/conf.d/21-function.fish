@@ -153,3 +153,19 @@ function fish_title
         end
     end
 end
+
+# rexのセッション名を、入ったgitリポジトリの名前に追従させる
+if status is-interactive; and test "$TERM_PROGRAM" = rex; and type -q rex
+    function __rex_rename_session --on-variable PWD
+        set -l root (git rev-parse --show-toplevel 2>/dev/null)
+        # リポジトリ外ではセッション名も記録も維持する (リポジトリ内での移動では何もしない)
+        if test -z "$root"; or test "$root" = "$__rex_last_repo"
+            return
+        end
+        set -g __rex_last_repo $root
+        # プロンプトを待たせないようバックグラウンドで実行
+        command rex session rename --autostart=false -- (path basename -- $root) &>/dev/null &
+        disown $last_pid 2>/dev/null
+    end
+    __rex_rename_session # 最初からリポジトリ内で起動した場合
+end
