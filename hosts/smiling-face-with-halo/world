@@ -23,6 +23,7 @@ app-misc/dasel
 app-misc/fastfetch
 app-misc/ghq
 app-misc/jaq
+app-misc/jq
 app-misc/neofetch
 app-misc/pastel
 app-misc/solaar
@@ -56,12 +57,10 @@ dev-lang/go
 dev-lang/idris2
 dev-lang/rust-bin
 dev-lang/zig
-dev-libs/libghostty-vt
 dev-libs/libutf8proc
 dev-libs/light
 dev-libs/tree-sitter-meta
 dev-python/uv
-dev-util/cargo-license
 dev-util/ccache
 dev-util/difftastic
 dev-util/github-cli

@@ -35,3 +35,5 @@ sys-kernel/installkernel dracut refind systemd uki # ukify
 www-client/vivaldi proprietary-codecs ffmpeg-chromium
 x11-libs/gdk-pixbuf jpeg tiff
 x11-misc/xdg-user-dirs gtk
+media-libs/freetype harfbuzz # x11-libs/pango, gui-terms/ghosttyでrequiredなのにautounmaskで入ってくれない
+sys-libs/ncurses minimal # gui-terms/ghostty-terminfoでrequiredなのにautounmaskで入ってくれない

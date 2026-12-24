@@ -12,33 +12,15 @@
 # required by app-editors/neovim-9999::gentoo
 # required by @selected
 # required by @world (argument)
-=dev-lua/luv-1.52.1.0 ~amd64
-# required by app-editors/neovim-9999::gentoo
-# required by @selected
-# required by @world (argument)
 =dev-libs/tree-sitter-lua-0.5.0 ~amd64
 # required by app-editors/neovim-9999::gentoo
 # required by @selected
 # required by @world (argument)
 =dev-libs/tree-sitter-query-0.8.0 ~amd64
-# required by dev-build/cmake-4.2.4::gentoo
-# required by dev-lua/luv-1.52.1.0::gentoo
-# required by app-editors/neovim-9999::gentoo
-# required by @selected
-# required by @world (argument)
-=dev-libs/libuv-1.52.1 ~amd64
 # required by app-i18n/fcitx-skk-5.1.10::gentoo-zh
 # required by @selected
 # required by @world (argument)
 =app-i18n/libskk-1.1.1 ~amd64
-# required by app-i18n/fcitx-configtool-5.1.15::gentoo
-# required by @selected
-# required by @world (argument)
-=app-i18n/fcitx-5.1.22 ~amd64
-# required by app-editors/neovim-9999::gentoo
-# required by @selected
-# required by @world (argument)
-=dev-libs/tree-sitter-markdown-inline-0.5.3 ~amd64
 # required by app-containers/podman-6.1.4::gentoo
 # required by @selected
 # required by @world (argument)
@@ -57,3 +39,17 @@
 # required by gui-terms/ghostty-1.4.0-r2::gentoo
 # required by ghostty (argument)
 =gui-terms/ghostty-terminfo-1.4.0 ~amd64
+# required by app-editors/neovim-9999::gentoo
+# required by neovim (argument)
+=dev-lua/luv-1.53.0.1 ~amd64
+# required by app-editors/neovim-9999::gentoo
+# required by neovim (argument)
+=dev-libs/tree-sitter-diff-0.2.0 ~amd64
+# required by dev-build/cmake-4.3.6::gentoo
+# required by dev-lua/luv-1.53.0.1::gentoo
+# required by app-editors/neovim-9999::gentoo
+# required by neovim (argument)
+=dev-libs/libuv-1.53.0 ~amd64
+# required by app-editors/neovim-9999::gentoo
+# required by neovim (argument)
+=dev-libs/libghostty-vt-1.1.0 ~amd64

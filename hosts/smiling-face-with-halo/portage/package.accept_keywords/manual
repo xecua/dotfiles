@@ -1,4 +1,4 @@
-/pp-admin/bitwarden-desktop-bin
+app-admin/bitwarden-desktop-bin
 app-admin/doasedit
 app-crypt/yubioath-flutter-bin
 app-editors/neovim **
@@ -22,10 +22,7 @@ app-text/typst
 dev-lang/idris2
 dev-lang/zig
 dev-libs/libfmt
-dev-libs/libghostty-vt # neovim-9999 requires, but currently not declared as dependency
-dev-libs/libutf8proc
 dev-libs/tree-sitter-meta
-dev-util/cargo-license
 dev-util/difftastic
 dev-util/sccache
 dev-util/tombi
