@@ -83,8 +83,17 @@
   "skillOverrides": {
     "anthropic-skills:docs": "name-only",
     "anthropic-skills:docx": "name-only",
+    "anthropic-skills:xlsx": "name-only",
     "anthropic-skills:pptx": "name-only",
-    "anthropic-skills:xlsx": "name-only"
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "android-cli": "name-only",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:import-memory": "off",
+    "claude-approvals": "name-only",
+    "eval-builder": "name-only",
+    "dataviz": "name-only"
   },
   "enabledPlugins": {
     "codex@openai-codex": true

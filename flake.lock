@@ -108,11 +108,11 @@
     "gh": {
       "flake": false,
       "locked": {
-        "lastModified": 1797962328,
-        "narHash": "sha256-5CDQ1DhnJLzs2a7x2U12dvGzFrCjkNfF2/mn+Vp2Z/Y=",
+        "lastModified": 1798046802,
+        "narHash": "sha256-LJnmAocVWIb8zxPHdgKn9Y+2BMBxiANrFlHbQHik8cM=",
         "owner": "cli",
         "repo": "cli",
-        "rev": "18686526c8ca92e83c2bbc20cfe17987b2b98fb5",
+        "rev": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
         "type": "github"
       },
       "original": {
@@ -206,11 +206,11 @@
         "nixpkgs-26_05-darwin": "nixpkgs-26_05-darwin"
       },
       "locked": {
-        "lastModified": 1797963241,
-        "narHash": "sha256-eFyhgB4nXSh1l2E3IR2xMbbynWXDUaG1ziuGaLbRYeM=",
+        "lastModified": 1798079057,
+        "narHash": "sha256-u0+1IReu2p99wbxT/xWkeZysdnMDNNFHW/7BiDAsTZ0=",
         "owner": "qu8n",
         "repo": "mddog",
-        "rev": "12b3115e7b8f8f225ea177751190a8eec1d5bc82",
+        "rev": "2b63b37c208bc9350ec1fa3dfedca6e7e0f9b5dc",
         "type": "github"
       },
       "original": {
@@ -269,11 +269,11 @@
     },
     "nixpkgs-darwin": {
       "locked": {
-        "lastModified": 1797976196,
-        "narHash": "sha256-kg7gajJAw+4JwWyUtoCS6nG+g9KbHjaBU+coCYMHMSo=",
+        "lastModified": 1798010545,
+        "narHash": "sha256-jneF8DHrMAZw1V1/2tugl7R3mVZnvulzS6WQWTnAltw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3085fb470598285fc7f2f7c65caa64e19a2975d1",
+        "rev": "46e47a6f836f08efdcdf43976d6344797d294d8a",
         "type": "github"
       },
       "original": {
@@ -364,11 +364,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1797808816,
-        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "lastModified": 1797992934,
+        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
         "type": "github"
       },
       "original": {
@@ -483,11 +483,11 @@
     "yomiyasu": {
       "flake": false,
       "locked": {
-        "lastModified": 1797696712,
-        "narHash": "sha256-1CZSVUbrvraAUtgPDS9ktlnRURjyV3xz4aVUeyThLzE=",
+        "lastModified": 1798103049,
+        "narHash": "sha256-RNbLO2VyUcyQzkf0ChoDwfh18RLmuwTGdKkv30ESTeA=",
         "owner": "nanaism",
         "repo": "yomiyasu",
-        "rev": "d0cb703cbca12320bbd800bd7a3ec3fd35a03288",
+        "rev": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
         "type": "github"
       },
       "original": {
