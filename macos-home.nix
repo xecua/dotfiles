@@ -118,6 +118,7 @@ in
       ++ (with pkgsUnstable; [
         claude-agent-acp
         cf
+        kache
       ])
       ++ [
         inputs.zeta.packages.${pkgs.stdenv.hostPlatform.system}.zeta
