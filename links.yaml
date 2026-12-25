@@ -122,6 +122,10 @@ links:
   - name: .clang-format
     base: home
 
+  - name: .gnupg/scdaemon.conf
+    base: home
+    target: gnupg/scdaemon.conf
+
   - name: .mutagen.yml
     base: home
 
