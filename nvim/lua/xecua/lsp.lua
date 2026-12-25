@@ -1,7 +1,6 @@
 -- vim.lsp.config('*', {})
 
 vim.lsp.enable({
-    "copilot",
     -- "intelephense",
     "jsonls",
     "jdtls",
@@ -203,23 +202,11 @@ local method_features = {
 local no_formatting = { "documentFormattingProvider", "documentRangeFormattingProvider" }
 
 --- @class xecua.lsp.ServerSpec
---- @field should_attach? fun(buffer: integer): boolean falseを返したらそのバッファから外す
 --- @field disabled_capabilities? string[] server_capabilitiesから消すもの (configのcapabilitiesだとうまいこといかんっぽい)
 --- @field features? table<string, xecua.lsp.FeatureSetup>
 
 --- @type table<string, xecua.lsp.ServerSpec>
 local server_extra_config = {
-    -- NES: cursortabで。providerがsweepのときはそちらでCopilotごと止める
-    copilot = {
-        should_attach = function(buffer)
-            return not (
-                vim.g.disable_copilot
-                or vim.bo[buffer].readonly
-                or vim.list_contains(vim.g.no_inline_completion_filetype or {}, vim.bo[buffer].filetype)
-            )
-        end,
-    },
-
     jdtls = {
         features = {
             jdtls = function(scope)
@@ -299,16 +286,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     group = augroup,
     callback = function(args)
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-        local config = server_extra_config[client.name]
-        if config and config.should_attach and not config.should_attach(args.buf) then
-            -- LspAttachの時点ではまだattached_buffersに入ってないので遅延
-            vim.schedule(function()
-                if vim.lsp.buf_is_attached(args.buf, client.id) then
-                    vim.lsp.buf_detach_client(args.buf, client.id)
-                end
-            end)
-            return
-        end
         remove_disabled_capabilities(client)
         enable_features(client, args.buf)
     end,

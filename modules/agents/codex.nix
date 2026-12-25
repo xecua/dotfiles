@@ -1,8 +1,7 @@
 # Codex CLI
 #
 # A (静的、home.file で store へリンク。いずれも default.nix が張る):
-#   - agents.skills.<name>      -> ~/.agents/skills/<name>   (Codex がネイティブに走査する場所。symlink 可。
-#                                  Copilot も同じ場所を見るので codex.enable に依存させない)
+#   - agents.skills.<name>      -> ~/.agents/skills/<name>   (Codex がネイティブに走査する場所。symlink 可)
 #   - agents.marketplace        -> $XDG_DATA_HOME/agents/marketplaces/<name> (安定したパス)
 # B (部分マージ、mergedFiles 経由で $CODEX_HOME/config.toml):
 #   - [marketplaces.<name>]  source_type = "local", source = <上の安定パス>

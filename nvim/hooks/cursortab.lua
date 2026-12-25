@@ -4,39 +4,21 @@ local cursortab = require("cursortab")
 --- @class xecua.cursortab.Provider
 --- @field config table cursortabのprovider設定
 --- @field modes string[] cursortabを使うモード
---- @field copilot_lsp boolean Copilot LSPを動かすか
 
 --- @type table<string, xecua.cursortab.Provider>
 local providers = {
-    copilot = { config = { type = "copilot" }, modes = { "normal" }, copilot_lsp = true },
     -- llama-server -hf sweepai/sweep-next-edit-1.5b --port 43482
     sweep = {
         config = { type = "sweep", url = "http://localhost:43482", max_diff_history_tokens = 1024 },
         modes = { "insert", "normal" },
-        copilot_lsp = false,
     },
     zeta = {
         config = { type = "zeta-2.1", url = "http://localhost:43482" },
         modes = { "insert", "normal" },
-        copilot_lsp = false,
     },
 }
 local provider_names = vim.tbl_keys(providers)
 table.sort(provider_names)
-
--- Copilot LSPを有効にしているときだけ、providerに合わせて止めたり動かしたりする
-local manage_copilot_lsp = vim.lsp.is_enabled("copilot")
-
--- copilot providerはCopilotが付いていないバッファにも勝手にattachしてしまう
--- オーバーライドしてattachしたくない人はclientがいないことにする
-local bridge = require("cursortab.bridge")
-function bridge.get_lsp_client(client_names)
-    local client = bridge.find_lsp_client(client_names)
-    if client and vim.lsp.buf_is_attached(0, client.id) then
-        return { { id = client.id } }
-    end
-    return {}
-end
 
 --- @type string?
 local current
@@ -64,10 +46,6 @@ local function use_provider(name)
     vim.g.cursortab_provider = name
 
     local provider = providers[name]
-    if manage_copilot_lsp then
-        -- cleanupはlsp.luaの方でやってる
-        vim.lsp.enable("copilot", provider.copilot_lsp)
-    end
 
     -- setupを呼び直すとdaemonに繋ぎ直す
     cursortab.setup({

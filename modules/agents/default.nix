@@ -1,13 +1,13 @@
-# AI コーディングエージェント (Claude Code / Codex CLI / GitHub Copilot CLI / Antigravity CLI) 向けの
+# AI コーディングエージェント (Claude Code / Codex CLI / Antigravity CLI) 向けの
 # skill / plugin / MCP を宣言的に管理するための共通モジュール。
 #
 #   agents.skills.<name>  = <SKILL.md を含むディレクトリ>;               # 全ホストの skill 置き場にエントリ単位でリンク
-#                                                                        # (~/.agents/skills/<name> はここで張る。Codex / Copilot 共通)
+#                                                                        # (~/.agents/skills/<name> はここで張る。Codex が見る)
 #   agents.plugins.<name> = { description; mcpServers; skills; hooks; }; # plugin ディレクトリを derivation として構築
 #   agents.marketplace    = { name; owner; };                            # 上記 plugin 群をまとめた marketplace derivation
 #   agents.toolSkills.<t> = { package; installCommand; };                # サブコマンドで skill を置く CLI のブリッジ (tool-skills.nix)
 #
-# ホストごとの繋ぎ込みは同ディレクトリの claude-code.nix / codex.nix / copilot.nix / antigravity.nix が行う。
+# ホストごとの繋ぎ込みは同ディレクトリの claude-code.nix / codex.nix / antigravity.nix が行う。
 {
   config,
   lib,
@@ -36,7 +36,7 @@ let
           type = lib.types.attrsOf jsonFormat.type;
           default = { };
           description = ''
-            plugin 内の `.mcp.json` に書く MCP サーバー定義 (Claude Code / Codex / Copilot 共通の `command` / `args` / `env` / `url` 形式)。
+            plugin 内の `.mcp.json` に書く MCP サーバー定義 (Claude Code / Codex 共通の `command` / `args` / `env` / `url` 形式)。
             `''${VAR}` のようなテンプレート変数は使わず、store パスなど静的な値を書くこと。
           '';
         };
@@ -55,14 +55,12 @@ let
             lib.types.enum [
               "claude-code"
               "codex"
-              "copilot"
               "antigravity"
             ]
           );
           default = [
             "claude-code"
             "codex"
-            "copilot"
             "antigravity"
           ];
           description = ''
@@ -143,7 +141,6 @@ in
     ../merged-files.nix
     ./claude-code.nix
     ./codex.nix
-    ./copilot.nix
     ./antigravity.nix
     ./tool-skills.nix
   ];
@@ -212,10 +209,8 @@ in
     home.file = lib.mkMerge [
       { ${cfg.marketplace.path}.source = marketplacePackage; }
 
-      # Codex / Copilot はどちらも ~/.agents/skills をネイティブに走査する。
-      # どちらか一方だけが有効なホスト (macOS は Copilot のみ) でも skill が置かれるよう、
-      # ホスト別モジュールではなくここでリンクする
-      (lib.mkIf (cfg.codex.enable || cfg.copilot.enable) (
+      # Codex は ~/.agents/skills をネイティブに走査する
+      (lib.mkIf cfg.codex.enable (
         lib.mapAttrs' (
           name: path: lib.nameValuePair ".agents/skills/${name}" { source = path; }
         ) cfg.skills

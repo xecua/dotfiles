@@ -64,7 +64,7 @@ require("lualine").setup({
         lualine_x = {
             "searchcount",
             "diagnostics",
-            { "lsp_status", ignore_lsp = { "efm", "GitHub Copilot" } },
+            { "lsp_status", ignore_lsp = { "efm" } },
         },
         lualine_y = { fileformat, shiftwidth, encoding, "filetype" },
         lualine_z = { "location" },

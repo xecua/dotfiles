@@ -32,8 +32,6 @@ in
     "claude-agent-acp"
     "codex"
     "codex-acp"
-    "github-copilot-cli"
-    "copilot-language-server"
     # "intelephense"
     "android-cli"
     "antigravity-cli"
@@ -142,7 +140,6 @@ in
       ++ (with pkgsUnstable; [
         claude-agent-acp
         codex-acp
-        copilot-language-server
         spec-kit
         bitwarden-cli
         # android-cli は agents.toolSkills (agents.nix) が入れる
@@ -206,12 +203,6 @@ in
     };
 
     # agents.enableMcpIntegration=trueにするとstoreへのsymlinkになるのでfalseにして、activate時に設定から部分マージする
-    github-copilot-cli = {
-      enable = true;
-      package = pkgsUnstable.github-copilot-cli;
-      enableMcpIntegration = false;
-    };
-
     codex = {
       enable = true;
       package = pkgsUnstable.codex;

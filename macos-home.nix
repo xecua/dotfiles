@@ -27,7 +27,6 @@ in
   nixpkgs.config.allowUnfreePackages = [
     "claude-code"
     "claude-agent-acp"
-    "github-copilot-cli"
     # "intelephense"
     "android-cli"
   ];
@@ -162,13 +161,6 @@ in
           ];
         };
       };
-    };
-
-    # agents.enableMcpIntegration=trueにするとstoreへのsymlinkになるのでfalseにして、activate時に設定から部分マージする
-    github-copilot-cli = {
-      enable = true;
-      package = pkgsUnstable.github-copilot-cli;
-      enableMcpIntegration = false;
     };
 
     claude-code = {
