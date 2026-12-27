@@ -7,10 +7,8 @@ gui:
 git:
   overrideGpg: true
   branchLogs:
-    - customLogCommand: git log --graph --date=short --pretty=short-oneline --color=always
     - {}
   allBranchesLogs:
-    - customLogCommand: git log --all --graph --date=short --pretty=short-oneline --color=always
     - {}
   diffRenderers:
     - name: difft (side-by-side)

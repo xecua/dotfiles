@@ -24,3 +24,6 @@
 # required by app-editors/neovim-9999::gentoo
 # required by neovim (argument)
 =dev-lua/luv-1.53.0.1 ~amd64
+# required by gui-apps/iwqt-0.0.5::gachicam-overlay
+# required by iwqt (argument)
+=dev-cpp/sdbus-c++-2.4.0 ~amd64

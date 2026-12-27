@@ -48,7 +48,6 @@ app-text/tinymist
 app-text/typst
 app-text/zathura-meta
 dev-build/just
-dev-cpp/sdbus-c++
 dev-go/delve
 dev-go/gopls
 dev-java/openjdk-bin
