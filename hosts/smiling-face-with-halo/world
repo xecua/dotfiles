@@ -109,6 +109,7 @@ media-fonts/roboto
 media-fonts/symbols-nerd-font
 media-fonts/udev-gothic
 media-gfx/imagemagick
+media-gfx/resvg
 media-gfx/timg
 media-plugins/obs-pipewire-audio-capture
 media-sound/alsa-utils
@@ -130,6 +131,7 @@ net-libs/nodejs
 net-misc/ipcalc
 net-wireless/blueman
 sci-libs/libqalculate
+sci-mathematics/elan-bin
 sci-ml/llama-cpp
 sys-apps/bat
 sys-apps/bat-extras
@@ -154,6 +156,7 @@ sys-devel/mold
 sys-devel/wild
 sys-fs/btrfs-progs
 sys-fs/fuse-exfat
+sys-fs/fuse:0
 sys-fs/ntfs3g
 sys-kernel/dkms
 sys-kernel/gentoo-sources

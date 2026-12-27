@@ -53,3 +53,7 @@
 # required by app-editors/neovim-9999::gentoo
 # required by neovim (argument)
 =dev-libs/libghostty-vt-1.1.0 ~amd64
+# required by elan-bin (argument)
+=sci-mathematics/elan-bin-4.5.0 ~amd64
+# required by resvg (argument)
+=media-gfx/resvg-0.51.0 ~amd64
