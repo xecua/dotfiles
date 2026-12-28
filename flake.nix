@@ -15,7 +15,7 @@
     };
 
     mcp-servers-nix.url = "github:natsukium/mcp-servers-nix";
-    quien.url = "github:retlehs/quien/v0.12.0";
+    quien.url = "github:retlehs/quien/v0.13.0";
     elio.url = "github:elio-fm/elio/main";
     goda-mp.url = "github:airRnot1106/goda-mp.vim";
     zeta.url = "github:lentilus/zeta";

@@ -6,9 +6,12 @@ gui:
   language: "ja"
 git:
   overrideGpg: true
-  branchLogCmd: git log --graph --date=short --pretty=short-oneline --color=always
-  allBranchesLogCmds:
-    - git log --all --graph --date=short --pretty=short-oneline --color=always
+  branchLogs:
+    - customLogCommand: git log --graph --date=short --pretty=short-oneline --color=always
+    - {}
+  allBranchesLogs:
+    - customLogCommand: git log --all --graph --date=short --pretty=short-oneline --color=always
+    - {}
   diffRenderers:
     - name: difft (side-by-side)
       type: extDiff
@@ -26,8 +29,8 @@ keybinding:
   universal:
     quit: <c-c>
     return: q
-    gotoTop: g
-    gotoBottom: G
+    gotoTop: [g, <home>]
+    gotoBottom: [G, <end>]
   commits:
     renameCommit: "<disabled>"
     viewResetOptions: r
