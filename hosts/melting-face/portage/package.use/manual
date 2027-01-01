@@ -1,4 +1,6 @@
+# move x11-terms/ghostty gui-terms/ghostty
 app-admin/doas persist
+app-text/zathura-meta pdf epub
 dev-lang/rust-bin rust-analyzer clippy rust-src
 dev-qt/qt5compat icu
 dev-qt/qtbase icu libproxy
@@ -6,6 +8,8 @@ dev-vcs/git -perl -webdav keyring
 gui-apps/kanshi varlink
 gui-apps/waybar backlight experimental mpris evdev network pipewire tray wifi niri
 gui-apps/xremap wlroots
+gui-apps/xwayland-satellite fontconfoig
+gui-terms/ghostty man
 kde-frameworks/kwallet minimal
 llvm-core/lld zstd
 llvm-core/llvm zstd binutils-plugin # z3
@@ -26,12 +30,9 @@ sci-ml/llama-cpp webui
 sys-apps/systemd homed cryptsetup boot policykit
 sys-auth/pambase homed
 sys-boot/refind btrfs ntfs
+sys-kernel/gentoo-kernel verify-sig
 sys-kernel/installkernel dracut uki refind # ukify
 sys-libs/ncurses minimal
 www-client/vivaldi proprietary-codecs
 x11-libs/gdk-pixbuf tiff
 x11-misc/xdg-user-dirs gtk
-# move x11-terms/ghostty gui-terms/ghostty
-gui-terms/ghostty man
-app-text/zathura-meta pdf epub
-gui-apps/xwayland-satellite fontconfoig

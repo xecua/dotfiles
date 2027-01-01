@@ -1,5 +1,3 @@
-# required by proton-mail-bridge
-dev-libs/sentry-native
 dev-util/breakpad
 # required by dev-util/breakpad
 dev-embedded/libdisasm

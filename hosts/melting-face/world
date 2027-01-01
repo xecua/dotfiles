@@ -158,6 +158,7 @@ sys-fs/exfatprogs
 sys-fs/fuse-exfat
 sys-fs/ntfs3g
 sys-kernel/dkms
+sys-kernel/gentoo-kernel
 sys-kernel/gentoo-sources
 sys-kernel/installkernel
 sys-kernel/linux-firmware
